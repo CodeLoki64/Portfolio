@@ -1,108 +1,68 @@
 /* ==========================================================================
-   FARHAN ANWAR WALI — UNIFIED PORTFOLIO SCRIPT
-   Editorial Hero interactions + Full Section scroll & interactive dynamics
+   PORTFOLIO INTERACTIVE SCRIPTS
+   Touch flip support, dynamic typing, category filtering, theme switcher
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-
-  // 1. SELF-WRITING EDITORIAL DISPATCH TYPEWRITER
-  const dispatchTextEl = document.getElementById('dispatch-typewriter-text');
-  const dispatchCounterEl = document.getElementById('dispatch-counter');
-
-  const dispatches = [
-    {
-      counter: 'DISPATCH 01 / 03',
-      text: 'Building high-throughput, resilient distributed backends with FastAPI and PostgreSQL.'
-    },
-    {
-      counter: 'DISPATCH 02 / 03',
-      text: 'Pioneering autonomous computer vision telemetry pipelines and Agentic AI workflows with YOLOv8.'
-    },
-    {
-      counter: 'DISPATCH 03 / 03',
-      text: 'Engineering multi-sensor robotic rovers and competing across national robotics and cybersecurity fests.'
-    }
+  // 1. DYNAMIC TYPING EFFECT
+  const typedTextEl = document.getElementById('typed-text');
+  const phrases = [
+    'Building Intelligent Systems & Agentic AI',
+    'Crafting Robust Backends with FastAPI & PostgreSQL',
+    'Algorithmic Problem Solving in Java (~100+ LeetCode)',
+    'Leading High-Performance Tech & Robotics Teams',
+    'Investigating Hidden Vulnerabilities & CTFs'
   ];
-
-  let currentMsgIndex = 0;
+  let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingSpeed = 38;
+  let typingDelay = 75;
 
-  function typeWriter() {
-    if (!dispatchTextEl) return;
-    const current = dispatches[currentMsgIndex];
-
-    if (dispatchCounterEl) {
-      dispatchCounterEl.textContent = current.counter;
-    }
-
+  function typeEffect() {
+    const currentPhrase = phrases[phraseIndex];
     if (isDeleting) {
-      dispatchTextEl.textContent = current.text.substring(0, charIndex - 1);
+      typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
       charIndex--;
-      typingSpeed = 18;
+      typingDelay = 35;
     } else {
-      dispatchTextEl.textContent = current.text.substring(0, charIndex + 1);
+      typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
       charIndex++;
-      typingSpeed = 38;
+      typingDelay = 75;
     }
 
-    if (!isDeleting && charIndex === current.text.length) {
+    if (!isDeleting && charIndex === currentPhrase.length) {
       isDeleting = true;
-      typingSpeed = 3200; // Pause at end of sentence
+      typingDelay = 1800; // Pause at end of phrase
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
-      currentMsgIndex = (currentMsgIndex + 1) % dispatches.length;
-      typingSpeed = 400;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      typingDelay = 400; // Pause before typing new phrase
     }
 
-    setTimeout(typeWriter, typingSpeed);
+    setTimeout(typeEffect, typingDelay);
+  }
+  if (typedTextEl) {
+    typeEffect();
   }
 
-  typeWriter();
-
-  // 2. 3D BOOK HOVER & TILT EFFECT (Hardcover 3D Perspective)
-  const bookCard = document.querySelector('.hardcover-card-container');
-  const bookObj = document.getElementById('interactive-book');
-
-  if (bookCard && bookObj) {
-    bookCard.addEventListener('mousemove', (e) => {
-      const rect = bookCard.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const xPct = (x / rect.width) * 2 - 1;
-      const yPct = (y / rect.height) * 2 - 1;
-
-      const tiltY = -14 + xPct * 18;
-      const tiltX = 4 - yPct * 12;
-
-      bookObj.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(1.06)`;
-    });
-
-    bookCard.addEventListener('mouseleave', () => {
-      bookObj.style.transform = 'rotateY(-22deg) rotateX(6deg) scale(1)';
-    });
-  }
-
-  // 3. 3D FLIP CARDS INTERACTION (Click & Tap Support for Projects Section)
+  // 2. 3D FLIP CARDS INTERACTION (Click & Tap Support for Mobile / Desktop)
   const flipCards = document.querySelectorAll('.flip-card');
   flipCards.forEach(card => {
     card.addEventListener('click', (e) => {
-      // Don't toggle flip if clicking an external link or repo button inside the card back
-      if (e.target.closest('a') || e.target.closest('button')) {
+      // Don't toggle flip if clicking an external link inside the back card
+      if (e.target.closest('a')) {
         return;
       }
       card.classList.toggle('flipped');
     });
   });
 
-  // 4. NAVBAR SCROLL EFFECT & ACTIVE LINK SCROLL SPY
+  // 3. NAVBAR SCROLL EFFECT & ACTIVE LINK SPY
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
   window.addEventListener('scroll', () => {
-    if (!navbar) return;
     if (window.scrollY > 40) {
       navbar.classList.add('scrolled');
     } else {
@@ -112,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Scroll Spy
     let currentId = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 140;
+      const sectionTop = section.offsetTop - 120;
       const sectionHeight = section.offsetHeight;
       if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
         currentId = section.getAttribute('id');
@@ -127,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. MOBILE MENU TOGGLE
+  // 4. MOBILE MENU TOGGLE
   const mobileToggle = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
 
@@ -143,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. AWARDS & ACHIEVEMENTS FILTER (Supports both .filter-btn and .hud-filter-btn)
-  const filterBtns = document.querySelectorAll('.filter-btn, .hud-filter-btn');
-  const awardCards = document.querySelectorAll('.award-card, .hud-card');
+  // 5. AWARDS & ACHIEVEMENTS FILTER
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const awardCards = document.querySelectorAll('.award-card');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -161,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
           card.style.opacity = '0';
           setTimeout(() => {
             card.style.opacity = '1';
-          }, 40);
+          }, 50);
         } else {
           card.style.display = 'none';
         }
@@ -169,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. TOAST NOTIFICATION UTILITY
+  // 6. TOAST NOTIFICATION UTILITY
   const toast = document.getElementById('toast');
   function showToast(message, duration = 3000) {
     if (!toast) return;
@@ -180,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, duration);
   }
 
-  // 8. COPY EMAIL BUTTON
+  // 7. COPY EMAIL BUTTON
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
@@ -192,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 9. RESUME BUTTON
+  // 8. RESUME BUTTON
   const resumeBtn = document.getElementById('resume-btn');
   if (resumeBtn) {
     resumeBtn.addEventListener('click', (e) => {
@@ -212,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. CONTACT FORM SUBMISSION HANDLER
+  // 9. CONTACT FORM SUBMISSION HANDLER
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -231,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 11. THEME / PALETTE DRAWER & SWITCHER
+  // 10. THEME / PALETTE DRAWER & SWITCHER
   const themeBtn = document.getElementById('theme-btn');
   const paletteDrawer = document.getElementById('palette-drawer');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
@@ -239,13 +199,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const paletteOpts = document.querySelectorAll('.palette-opt');
 
   function openDrawer() {
-    if (paletteDrawer) paletteDrawer.classList.add('open');
-    if (drawerBackdrop) drawerBackdrop.classList.add('active');
+    paletteDrawer.classList.add('open');
+    drawerBackdrop.classList.add('active');
   }
 
   function closeDrawer() {
-    if (paletteDrawer) paletteDrawer.classList.remove('open');
-    if (drawerBackdrop) drawerBackdrop.classList.remove('active');
+    paletteDrawer.classList.remove('open');
+    drawerBackdrop.classList.remove('active');
   }
 
   if (themeBtn && paletteDrawer) {
@@ -279,5 +239,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
 });
