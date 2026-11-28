@@ -5,16 +5,19 @@
  */
 
 (function () {
-  const canvas = document.createElement('canvas');
-  canvas.id = 'silk-canvas';
-  canvas.style.position = 'fixed';
-  canvas.style.top = '0';
-  canvas.style.left = '0';
-  canvas.style.width = '100vw';
-  canvas.style.height = '100vh';
-  canvas.style.pointerEvents = 'none';
-  canvas.style.zIndex = '-3';
-  document.body.prepend(canvas);
+  let canvas = document.getElementById('silk-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'silk-canvas';
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '-3';
+    document.body.prepend(canvas);
+  }
 
   const gl = canvas.getContext('webgl', {
     alpha: false,

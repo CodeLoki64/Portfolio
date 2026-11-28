@@ -1,108 +1,108 @@
 /* ==========================================================================
-   PORTFOLIO INTERACTIVE SCRIPTS
-   Touch flip support, dynamic typing, category filtering, theme switcher
+   FARHAN ANWAR WALI — UNIFIED PORTFOLIO SCRIPT
+   Editorial Hero interactions + Full Section scroll & interactive dynamics
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. DYNAMIC TYPING EFFECT (Hero Dispatch Note & Terminal)
-  const dispatchEl = document.getElementById('ea-typing-dispatch');
-  const typedTextEl = document.getElementById('typed-text');
-  
-  const dispatchMessages = [
-    'Building high-throughput, resilient distributed backends with FastAPI and PostgreSQL.',
-    'Pioneering autonomous vision pipelines and Agentic AI workflows with YOLOv8.',
-    'Engineering telemetry networks and competitive robotics systems under real-world constraints.'
-  ];
-  let dispatchIdx = 0;
-  let dispatchCharIdx = 0;
-  let dispatchDeleting = false;
 
-  function typeDispatch() {
-    if (!dispatchEl) return;
-    const currentMsg = dispatchMessages[dispatchIdx];
-    if (dispatchDeleting) {
-      dispatchEl.textContent = currentMsg.substring(0, dispatchCharIdx - 1);
-      dispatchCharIdx--;
-      setTimeout(typeDispatch, 25);
-    } else {
-      dispatchEl.textContent = currentMsg.substring(0, dispatchCharIdx + 1);
-      dispatchCharIdx++;
-      if (dispatchCharIdx === currentMsg.length) {
-        dispatchDeleting = true;
-        setTimeout(typeDispatch, 3200);
-        return;
-      }
-      setTimeout(typeDispatch, 45);
+  // 1. SELF-WRITING EDITORIAL DISPATCH TYPEWRITER
+  const dispatchTextEl = document.getElementById('dispatch-typewriter-text');
+  const dispatchCounterEl = document.getElementById('dispatch-counter');
+
+  const dispatches = [
+    {
+      counter: 'DISPATCH 01 / 03',
+      text: 'Building high-throughput, resilient distributed backends with FastAPI and PostgreSQL.'
+    },
+    {
+      counter: 'DISPATCH 02 / 03',
+      text: 'Pioneering autonomous computer vision telemetry pipelines and Agentic AI workflows with YOLOv8.'
+    },
+    {
+      counter: 'DISPATCH 03 / 03',
+      text: 'Engineering multi-sensor robotic rovers and competing across national robotics and cybersecurity fests.'
     }
-
-    if (dispatchDeleting && dispatchCharIdx === 0) {
-      dispatchDeleting = false;
-      dispatchIdx = (dispatchIdx + 1) % dispatchMessages.length;
-      setTimeout(typeDispatch, 500);
-    }
-  }
-  if (dispatchEl) {
-    typeDispatch();
-  }
-
-  const phrases = [
-    'Building Intelligent Systems & Agentic AI',
-    'Crafting Robust Backends with FastAPI & PostgreSQL',
-    'Algorithmic Problem Solving in Java (~100+ LeetCode)',
-    'Leading High-Performance Tech & Robotics Teams',
-    'Investigating Hidden Vulnerabilities & CTFs'
   ];
-  let phraseIndex = 0;
+
+  let currentMsgIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingDelay = 75;
+  let typingSpeed = 38;
 
-  function typeEffect() {
-    if (!typedTextEl) return;
-    const currentPhrase = phrases[phraseIndex];
-    if (isDeleting) {
-      typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-      typingDelay = 35;
-    } else {
-      typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-      typingDelay = 75;
+  function typeWriter() {
+    if (!dispatchTextEl) return;
+    const current = dispatches[currentMsgIndex];
+
+    if (dispatchCounterEl) {
+      dispatchCounterEl.textContent = current.counter;
     }
 
-    if (!isDeleting && charIndex === currentPhrase.length) {
+    if (isDeleting) {
+      dispatchTextEl.textContent = current.text.substring(0, charIndex - 1);
+      charIndex--;
+      typingSpeed = 18;
+    } else {
+      dispatchTextEl.textContent = current.text.substring(0, charIndex + 1);
+      charIndex++;
+      typingSpeed = 38;
+    }
+
+    if (!isDeleting && charIndex === current.text.length) {
       isDeleting = true;
-      typingDelay = 1800; // Pause at end of phrase
+      typingSpeed = 3200; // Pause at end of sentence
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      typingDelay = 400; // Pause before typing new phrase
+      currentMsgIndex = (currentMsgIndex + 1) % dispatches.length;
+      typingSpeed = 400;
     }
 
-    setTimeout(typeEffect, typingDelay);
-  }
-  if (typedTextEl) {
-    typeEffect();
+    setTimeout(typeWriter, typingSpeed);
   }
 
-  // 2. 3D FLIP CARDS INTERACTION (Click & Tap Support for Mobile / Desktop)
+  typeWriter();
+
+  // 2. 3D BOOK HOVER & TILT EFFECT (Hardcover 3D Perspective)
+  const bookCard = document.querySelector('.hardcover-card-container');
+  const bookObj = document.getElementById('interactive-book');
+
+  if (bookCard && bookObj) {
+    bookCard.addEventListener('mousemove', (e) => {
+      const rect = bookCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const xPct = (x / rect.width) * 2 - 1;
+      const yPct = (y / rect.height) * 2 - 1;
+
+      const tiltY = -14 + xPct * 18;
+      const tiltX = 4 - yPct * 12;
+
+      bookObj.style.transform = `rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(1.06)`;
+    });
+
+    bookCard.addEventListener('mouseleave', () => {
+      bookObj.style.transform = 'rotateY(-22deg) rotateX(6deg) scale(1)';
+    });
+  }
+
+  // 3. 3D FLIP CARDS INTERACTION (Click & Tap Support for Projects Section)
   const flipCards = document.querySelectorAll('.flip-card');
   flipCards.forEach(card => {
     card.addEventListener('click', (e) => {
-      // Don't toggle flip if clicking an external link inside the back card
-      if (e.target.closest('a')) {
+      // Don't toggle flip if clicking an external link or repo button inside the card back
+      if (e.target.closest('a') || e.target.closest('button')) {
         return;
       }
       card.classList.toggle('flipped');
     });
   });
 
-  // 3. NAVBAR SCROLL EFFECT & ACTIVE LINK SPY
+  // 4. NAVBAR SCROLL EFFECT & ACTIVE LINK SCROLL SPY
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
   window.addEventListener('scroll', () => {
+    if (!navbar) return;
     if (window.scrollY > 40) {
       navbar.classList.add('scrolled');
     } else {
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Scroll Spy
     let currentId = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
+      const sectionTop = section.offsetTop - 140;
       const sectionHeight = section.offsetHeight;
       if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
         currentId = section.getAttribute('id');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. MOBILE MENU TOGGLE
+  // 5. MOBILE MENU TOGGLE
   const mobileToggle = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
 
@@ -143,9 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. AWARDS & ACHIEVEMENTS FILTER
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const awardCards = document.querySelectorAll('.award-card');
+  // 6. AWARDS & ACHIEVEMENTS FILTER (Supports both .filter-btn and .hud-filter-btn)
+  const filterBtns = document.querySelectorAll('.filter-btn, .hud-filter-btn');
+  const awardCards = document.querySelectorAll('.award-card, .hud-card');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
           card.style.opacity = '0';
           setTimeout(() => {
             card.style.opacity = '1';
-          }, 50);
+          }, 40);
         } else {
           card.style.display = 'none';
         }
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. TOAST NOTIFICATION UTILITY
+  // 7. TOAST NOTIFICATION UTILITY
   const toast = document.getElementById('toast');
   function showToast(message, duration = 3000) {
     if (!toast) return;
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, duration);
   }
 
-  // 7. COPY EMAIL BUTTON
+  // 8. COPY EMAIL BUTTON
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. RESUME BUTTON
+  // 9. RESUME BUTTON
   const resumeBtn = document.getElementById('resume-btn');
   if (resumeBtn) {
     resumeBtn.addEventListener('click', (e) => {
@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 9. CONTACT FORM SUBMISSION HANDLER
+  // 10. CONTACT FORM SUBMISSION HANDLER
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. THEME / PALETTE DRAWER & SWITCHER
+  // 11. THEME / PALETTE DRAWER & SWITCHER
   const themeBtn = document.getElementById('theme-btn');
   const paletteDrawer = document.getElementById('palette-drawer');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
@@ -239,13 +239,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const paletteOpts = document.querySelectorAll('.palette-opt');
 
   function openDrawer() {
-    paletteDrawer.classList.add('open');
-    drawerBackdrop.classList.add('active');
+    if (paletteDrawer) paletteDrawer.classList.add('open');
+    if (drawerBackdrop) drawerBackdrop.classList.add('active');
   }
 
   function closeDrawer() {
-    paletteDrawer.classList.remove('open');
-    drawerBackdrop.classList.remove('active');
+    if (paletteDrawer) paletteDrawer.classList.remove('open');
+    if (drawerBackdrop) drawerBackdrop.classList.remove('active');
   }
 
   if (themeBtn && paletteDrawer) {
@@ -279,4 +279,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
 });
