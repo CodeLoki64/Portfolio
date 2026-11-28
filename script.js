@@ -4,8 +4,47 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. DYNAMIC TYPING EFFECT
+  // 1. DYNAMIC TYPING EFFECT (Hero Dispatch Note & Terminal)
+  const dispatchEl = document.getElementById('ea-typing-dispatch');
   const typedTextEl = document.getElementById('typed-text');
+  
+  const dispatchMessages = [
+    'Building high-throughput, resilient distributed backends with FastAPI and PostgreSQL.',
+    'Pioneering autonomous vision pipelines and Agentic AI workflows with YOLOv8.',
+    'Engineering telemetry networks and competitive robotics systems under real-world constraints.'
+  ];
+  let dispatchIdx = 0;
+  let dispatchCharIdx = 0;
+  let dispatchDeleting = false;
+
+  function typeDispatch() {
+    if (!dispatchEl) return;
+    const currentMsg = dispatchMessages[dispatchIdx];
+    if (dispatchDeleting) {
+      dispatchEl.textContent = currentMsg.substring(0, dispatchCharIdx - 1);
+      dispatchCharIdx--;
+      setTimeout(typeDispatch, 25);
+    } else {
+      dispatchEl.textContent = currentMsg.substring(0, dispatchCharIdx + 1);
+      dispatchCharIdx++;
+      if (dispatchCharIdx === currentMsg.length) {
+        dispatchDeleting = true;
+        setTimeout(typeDispatch, 3200);
+        return;
+      }
+      setTimeout(typeDispatch, 45);
+    }
+
+    if (dispatchDeleting && dispatchCharIdx === 0) {
+      dispatchDeleting = false;
+      dispatchIdx = (dispatchIdx + 1) % dispatchMessages.length;
+      setTimeout(typeDispatch, 500);
+    }
+  }
+  if (dispatchEl) {
+    typeDispatch();
+  }
+
   const phrases = [
     'Building Intelligent Systems & Agentic AI',
     'Crafting Robust Backends with FastAPI & PostgreSQL',
@@ -19,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let typingDelay = 75;
 
   function typeEffect() {
+    if (!typedTextEl) return;
     const currentPhrase = phrases[phraseIndex];
     if (isDeleting) {
       typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);

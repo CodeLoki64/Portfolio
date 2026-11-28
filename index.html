@@ -80,94 +80,169 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-container">
-        <div class="hero-content">
-          <div class="status-badge">
-            <span class="status-pulse"></span>
-            <span class="status-text">Available for Projects &amp; Research</span>
-            <span class="badge-tag">BATCH 24-28</span>
-          </div>
+    <!-- ELIAS EDITORIAL HERO SECTION -->
+    <section class="elias-hero-section" id="hero" aria-label="Farhan Anwar Wali">
+      <!-- Ambient Duotone & Masking SVG Filters -->
+      <svg width="0" height="0" aria-hidden="true" class="svg-filters" style="position: absolute;">
+        <filter id="ea-ink-duotone" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.031 0.160 0.474 0.952" />
+            <feFuncG type="table" tableValues="0.035 0.090 0.180 0.945" />
+            <feFuncB type="table" tableValues="0.051 0.266 1.000 0.965" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="ea-ink-outline">
+          <feMorphology in="SourceAlpha" operator="erode" radius="2" result="inside" />
+          <feComposite in="SourceGraphic" in2="inside" operator="out" />
+        </filter>
+      </svg>
 
-          <h1 class="hero-title">
-            <span class="hero-greeting">Farhan Anwar Wali</span>
-            <span class="hero-name glow-text">Engineering Intelligent &amp; High-Performance Systems</span>
-          </h1>
+      <div class="ea-stage-container">
+        <!-- Giant Outlined Name Background (Behind Portrait) -->
+        <div class="ea-giant-name-layer" aria-hidden="true">
+          <div class="ea-giant-first">FARHAN</div>
+          <div class="ea-giant-last">WALI</div>
+        </div>
 
-          <div class="typing-container">
-            <span class="typing-prefix">> </span>
-            <span class="typed-text" id="typed-text"></span>
-            <span class="cursor">&nbsp;</span>
-          </div>
-
-          <p class="hero-description">
-            B.Tech CSE student at Techno International Newtown, focused on 
-            <strong class="highlight-yellow">Data Structures &amp; Algorithms (Java)</strong>, 
-            robust <strong class="highlight-violet">FastAPI backend architectures</strong>, and accelerating toward 
-            <strong class="highlight-yellow">Agentic AI</strong> &amp; <strong class="highlight-violet">Image Recognition systems</strong>. 
-            Team Lead for <strong class="highlight-yellow">Neurasync</strong> &amp; competitive robotics innovator.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-laptop-code"></i>
-              <span>Explore Projects (Flip Cards)</span>
-            </a>
-            <a href="#achievements" class="btn btn-secondary">
-              <i class="fa-solid fa-award"></i>
-              <span>10+ Podium Finishes</span>
-            </a>
-            <button id="resume-btn" class="btn btn-glass" title="Download or preview resume">
-              <i class="fa-solid fa-file-pdf"></i>
-              <span>Resume</span>
-            </button>
-          </div>
-
-          <div class="social-links-row">
-            <a href="https://github.com/CodeLoki64" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub / CodeLoki64">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="https://leetcode.com/u/FarhanAnwar/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LeetCode / FarhanAnwar">
-              <i class="fa-solid fa-code"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/farhan-anwar-916593358/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="mailto:codeloki64@gmail.com" class="social-icon" title="Email Farhan">
-              <i class="fa-solid fa-envelope"></i>
-            </a>
+        <!-- Cutout Portrait in Front of Name -->
+        <div class="ea-portrait-layer">
+          <div class="ea-portrait-wrapper">
+            <img src="assets/asset1.png" alt="Farhan Anwar Wali portrait" class="ea-cutout-portrait" fetchpriority="high">
+            <div class="ea-portrait-glow"></div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="avatar-card-wrapper">
-            <!-- Motorsport Racing Accents -->
-            <div class="racing-corner top-left"></div>
-            <div class="racing-corner top-right"></div>
-            <div class="racing-corner bottom-left"></div>
-            <div class="racing-corner bottom-right"></div>
-
-            <div class="avatar-frame">
-              <img src="assets/asset1.png" alt="Farhan Anwar Wali portrait" class="avatar-image">
-              <div class="avatar-scanline"></div>
-              <div class="avatar-overlay-gradient"></div>
+        <!-- Forefront Content Grid: Intro, Flagship Showcase & Self-Writing Dispatch -->
+        <div class="ea-content-grid">
+          <!-- Left: Editorial Intro & Roles -->
+          <div class="ea-intro-column">
+            <div class="ea-status-pill">
+              <span class="ea-status-dot"></span>
+              <span class="ea-status-text">AVAILABLE FOR RESEARCH &amp; BACKEND ROLES</span>
             </div>
 
-            <!-- Floating Badges -->
-            <div class="floating-badge badge-gpa">
-              <i class="fa-solid fa-chart-line"></i>
-              <div>
-                <span class="badge-label">CURRENT GPA</span>
-                <span class="badge-value">8.81 / 10.0</span>
+            <div class="ea-roles-row">
+              <span>BACKEND ARCHITECT</span>
+              <span class="ea-role-divider">/</span>
+              <span>DSA SPECIALIST</span>
+              <span class="ea-role-divider">/</span>
+              <span>AGENTIC AI</span>
+            </div>
+
+            <h1 class="ea-headline">
+              <span>Engineering intelligent,</span>
+              <span>high-throughput backends</span>
+              <span>&amp; autonomous agent networks.</span>
+            </h1>
+
+            <div class="ea-intro-rule"></div>
+
+            <p class="ea-description">
+              B.Tech CSE student (2024–2028) at Techno International Newtown with an <strong>8.81 CGPA</strong> foundation. 
+              Competitive coder with 100+ LeetCode algorithms solved, autonomous robotics lead, and 10+ competition podium finishes.
+            </p>
+
+            <div class="ea-cta-row">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <span>Contact Farhan</span>
+              </a>
+            </div>
+
+            <div class="ea-socials-row">
+              <a href="https://github.com/CodeLoki64" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+              </a>
+              <span class="ea-social-dot">•</span>
+              <a href="https://leetcode.com/u/FarhanAnwar/" target="_blank" rel="noopener noreferrer" title="LeetCode">
+                <i class="fa-solid fa-code"></i>
+                <span>LeetCode</span>
+              </a>
+              <span class="ea-social-dot">•</span>
+              <a href="https://www.linkedin.com/in/farhan-anwar-916593358/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Hardcover Book Showcase & Dispatch Sheet -->
+          <div class="ea-showcase-column">
+            <!-- 3D Hardcover Book Card (Sentinel Guard / Flagship) -->
+            <div class="ea-book-card" id="ea-book-card">
+              <div class="ea-book-header">
+                <span class="ea-book-eyebrow">FEATURED ARCHITECTURE</span>
+                <span class="ea-book-badge">2024 EDITION</span>
+              </div>
+
+              <div class="ea-book-stage">
+                <div class="ea-hardcover-book" id="ea-interactive-book">
+                  <!-- Book Cover Front -->
+                  <div class="ea-book-cover-front">
+                    <div class="ea-book-art">
+                      <svg viewBox="0 0 100 139" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="book-art-grad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#291744" />
+                            <stop offset="60%" stop-color="#171020" />
+                            <stop offset="100%" stop-color="#792EFF" />
+                          </linearGradient>
+                        </defs>
+                        <rect width="100" height="139" fill="url(#book-art-grad)" />
+                        <circle cx="80" cy="40" r="26" fill="#792EFF" opacity="0.3" />
+                        <line x1="10" y1="110" x2="90" y2="110" stroke="#DFFF00" stroke-width="2" />
+                      </svg>
+                    </div>
+                    <div class="ea-book-front-content">
+                      <span class="ea-book-cat">VOL. 01 // TELEMETRY</span>
+                      <h3 class="ea-book-title">SENTINEL GUARD</h3>
+                      <div class="ea-book-author-line">
+                        <span>F. A. WALI</span>
+                        <span class="ea-book-year">FASTAPI / YOLOv8</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Book Spine -->
+                  <div class="ea-book-spine">
+                    <span>SENTINEL GUARD &mdash; F. A. WALI</span>
+                  </div>
+
+                  <!-- Book Edge Pages -->
+                  <div class="ea-book-edge"></div>
+                </div>
+              </div>
+
+              <div class="ea-book-caption">
+                <div class="ea-book-info">
+                  <span class="ea-book-topic-tag">AUTONOMOUS VISION SYSTEM</span>
+                  <p class="ea-book-subtext">Real-time threat recognition with RTSP telemetry &amp; YOLOv8 inference.</p>
+                </div>
+                <a href="https://github.com/FarhanAnwarWali" target="_blank" rel="noopener noreferrer" class="ea-book-link" title="View Repository">
+                  <span>Inspect Code</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
               </div>
             </div>
 
-            <div class="floating-badge badge-lead">
-              <i class="fa-solid fa-shield-halved"></i>
-              <div>
-                <span class="badge-label">TEAM LEAD</span>
-                <span class="badge-value">Neurasync &amp; 404 Bots</span>
+            <!-- Self-Writing Dispatch Note -->
+            <div class="ea-letter-sheet">
+              <div class="ea-letter-header">
+                <span class="ea-letter-eyebrow">DISPATCH &mdash; NOV 2026</span>
+                <span class="ea-letter-stamp">VERIFIED // FAW</span>
+              </div>
+              <p class="ea-letter-greeting">Dear Engineers &amp; Collaborators,</p>
+              <div class="ea-letter-field">
+                <span id="ea-typing-dispatch"></span><span class="ea-letter-caret"></span>
+              </div>
+              <div class="ea-letter-footer">
+                <span class="ea-letter-meta">DISPATCH 01 / 04</span>
+                <span class="ea-letter-signature">&mdash; Farhan Anwar Wali</span>
               </div>
             </div>
           </div>
