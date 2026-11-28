@@ -8,11 +8,11 @@
    -------------------------------------------------------------------------- */
 :root,
 body[data-theme="motorsport"] {
-  /* High-Performance Motorsport Exact Specification Palette */
-  --bg-deep: #08090D;                /* Midnight Black (main background) */
-  --bg-surface: #171020;             /* Obsidian Purple (section backgrounds) */
-  --bg-card: #291744;                /* Deep Violet (cards and elevated surfaces) */
-  --bg-card-hover: #351f57;
+  /* High-Performance Motorsport Exact Specification Palette + Silk Flow */
+  --bg-deep: transparent;            /* Transparent to reveal animated Silk WebGL Shader */
+  --bg-surface: rgba(23, 16, 32, 0.76); /* Translucent Obsidian Purple with backdrop blur */
+  --bg-card: rgba(41, 23, 68, 0.78);    /* Translucent Deep Violet with backdrop blur */
+  --bg-card-hover: rgba(53, 31, 87, 0.88);
   --bg-card-glass: rgba(41, 23, 68, 0.85);
 
   /* Border Tones */
@@ -41,8 +41,8 @@ body[data-theme="motorsport"] {
   --gradient-yellow-violet: linear-gradient(135deg, #DFFF00 0%, #A6BD00 48%, #792EFF 100%);
 
   /* Atmospheric Lighting */
-  --glow-1-color: rgba(121, 46, 255, 0.16);
-  --glow-2-color: rgba(223, 255, 0, 0.08);
+  --glow-1-color: rgba(121, 46, 255, 0.12);
+  --glow-2-color: rgba(223, 255, 0, 0.05);
 }
 
 /* Alternate Theme: Emerald Industrial */
@@ -801,6 +801,19 @@ body {
   gap: 1.5rem;
 }
 
+.metric-card,
+.pillar-card,
+.edu-main-card,
+.semester-performance,
+.sem-card,
+.skill-category-card,
+.award-card,
+.contact-card,
+.tech-form {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 .metric-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -1204,6 +1217,8 @@ body {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Front Face */
