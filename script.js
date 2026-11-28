@@ -1,6 +1,6 @@
 /* ==========================================================================
-   FARHAN ANWAR WALI — PORTFOLIO SCRIPTS
-   Interactive controls, dynamic typing, category filtering, theme switcher
+   PORTFOLIO INTERACTIVE SCRIPTS
+   Touch flip support, dynamic typing, category filtering, theme switcher
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16,18 +16,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingDelay = 80;
+  let typingDelay = 75;
 
   function typeEffect() {
     const currentPhrase = phrases[phraseIndex];
     if (isDeleting) {
       typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
       charIndex--;
-      typingDelay = 40;
+      typingDelay = 35;
     } else {
       typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
       charIndex++;
-      typingDelay = 80;
+      typingDelay = 75;
     }
 
     if (!isDeleting && charIndex === currentPhrase.length) {
@@ -45,7 +45,19 @@ document.addEventListener('DOMContentLoaded', () => {
     typeEffect();
   }
 
-  // 2. NAVBAR SCROLL EFFECT & ACTIVE LINK SPY
+  // 2. 3D FLIP CARDS INTERACTION (Click & Tap Support for Mobile / Desktop)
+  const flipCards = document.querySelectorAll('.flip-card');
+  flipCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Don't toggle flip if clicking an external link inside the back card
+      if (e.target.closest('a')) {
+        return;
+      }
+      card.classList.toggle('flipped');
+    });
+  });
+
+  // 3. NAVBAR SCROLL EFFECT & ACTIVE LINK SPY
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
@@ -75,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. MOBILE MENU TOGGLE
+  // 4. MOBILE MENU TOGGLE
   const mobileToggle = document.getElementById('mobile-toggle');
   const navMenu = document.getElementById('nav-menu');
 
@@ -84,7 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navMenu.classList.toggle('open');
     });
 
-    // Close menu when a link is clicked
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
@@ -92,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. AWARDS & ACHIEVEMENTS FILTER
+  // 5. AWARDS & ACHIEVEMENTS FILTER
   const filterBtns = document.querySelectorAll('.filter-btn');
   const awardCards = document.querySelectorAll('.award-card');
 
@@ -118,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. TOAST NOTIFICATION UTILITY
+  // 6. TOAST NOTIFICATION UTILITY
   const toast = document.getElementById('toast');
   function showToast(message, duration = 3000) {
     if (!toast) return;
@@ -129,40 +140,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }, duration);
   }
 
-  // 6. COPY EMAIL BUTTON
+  // 7. COPY EMAIL BUTTON
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('codeloki64@gmail.com').then(() => {
-        showToast('✓ Email copied to clipboard: codeloki64@gmail.com');
+        showToast('✓ Copied to clipboard: codeloki64@gmail.com');
       }).catch(() => {
-        showToast('Direct email: codeloki64@gmail.com');
+        showToast('Email: codeloki64@gmail.com');
       });
     });
   }
 
-  // 7. RESUME BUTTON
+  // 8. RESUME BUTTON
   const resumeBtn = document.getElementById('resume-btn');
   if (resumeBtn) {
     resumeBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      // If a resume PDF exists, it will open, otherwise prompt toast
       const resumeUrl = 'assets/resume.pdf';
       fetch(resumeUrl, { method: 'HEAD' })
         .then(response => {
           if (response.ok) {
             window.open(resumeUrl, '_blank');
           } else {
-            showToast('📄 Resume ready for upload! Add resume.pdf to assets folder.');
+            showToast('📄 Add resume.pdf to D:/Portfolio/assets to view it directly.');
           }
         })
         .catch(() => {
-          showToast('📄 Add your resume.pdf into D:/Portfolio/assets to view it directly.');
+          showToast('📄 Add resume.pdf to D:/Portfolio/assets to view it directly.');
         });
     });
   }
 
-  // 8. CONTACT FORM SUBMISSION HANDLER
+  // 9. CONTACT FORM SUBMISSION HANDLER
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -172,17 +182,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = document.getElementById('form-subject').value;
       const message = document.getElementById('form-message').value;
 
-      showToast(`⚡ Message dispatched! Opening email client...`);
+      showToast(`⚡ Message ready! Opening email client...`);
 
-      // Open pre-filled mailto
       setTimeout(() => {
         const mailtoLink = `mailto:codeloki64@gmail.com?subject=${encodeURIComponent(subject + ' — from ' + name)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
         window.location.href = mailtoLink;
-      }, 600);
+      }, 500);
     });
   }
 
-  // 9. THEME / PALETTE DRAWER & SWITCHER
+  // 10. THEME / PALETTE DRAWER & SWITCHER
   const themeBtn = document.getElementById('theme-btn');
   const paletteDrawer = document.getElementById('palette-drawer');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
@@ -204,15 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
 
-    // Load saved theme
-    const savedTheme = localStorage.getItem('apex-theme') || 'emerald';
+    // Load saved theme or default to motorsport
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'motorsport';
     setTheme(savedTheme);
 
     paletteOpts.forEach(opt => {
       opt.addEventListener('click', () => {
         const selectedTheme = opt.getAttribute('data-set-theme');
         setTheme(selectedTheme);
-        showToast(`🎨 Theme switched to: ${selectedTheme.toUpperCase()}`);
+        showToast(`🎨 Theme: ${selectedTheme.toUpperCase()}`);
         closeDrawer();
       });
     });
@@ -220,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function setTheme(themeName) {
     document.body.setAttribute('data-theme', themeName);
-    localStorage.setItem('apex-theme', themeName);
+    localStorage.setItem('portfolio-theme', themeName);
 
     paletteOpts.forEach(opt => {
       if (opt.getAttribute('data-set-theme') === themeName) {

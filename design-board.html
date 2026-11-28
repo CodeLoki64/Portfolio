@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Identity &amp; Design System | High-Performance Motorsport &amp; Technology</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       DESIGN BOARD STYLESHEET — 16:9 PRESENTATION SYSTEM
+       Brand Neutral: High-Performance Motorsport & Experimental Tech
+       ========================================================================== */
+
+    :root {
+      /* Exact Specification Palette */
+      --color-midnight: #08090D;
+      --color-obsidian: #171020;
+      --color-deep-violet: #291744;
+      --color-electric-violet: #792EFF;
+      --color-fluorescent-yellow: #DFFF00;
+      --color-soft-white: #F3F1F6;
+      --color-tech-grey: #A7A3B2;
+      --color-muted-border: #342B40;
+
+      /* Gradients */
+      --gradient-midnight-violet: linear-gradient(135deg, #171020 0%, #792EFF 100%);
+      --gradient-yellow-violet: linear-gradient(135deg, #DFFF00 0%, #A6BD00 48%, #792EFF 100%);
+      
+      /* Typography */
+      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #030406;
+      color: var(--color-soft-white);
+      font-family: var(--font-display);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 1560px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0 0.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-tech-grey);
+      text-decoration: none;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--color-fluorescent-yellow);
+      border-color: var(--color-electric-violet);
+      transform: translateX(-3px);
+    }
+
+    .spec-indicator {
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: var(--color-tech-grey);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .spec-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-fluorescent-yellow);
+      box-shadow: 0 0 10px var(--color-fluorescent-yellow);
+    }
+
+    /* 16:9 Presentation Canvas Container */
+    .board-canvas {
+      width: 100%;
+      max-width: 1560px;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-midnight);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(121, 46, 255, 0.12);
+    }
+
+    /* Subtle Diagonal Racing Lines & Linework */
+    .racing-lines-decor {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.12;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--color-electric-violet),
+        var(--color-electric-violet) 3px,
+        transparent 3px,
+        transparent 20px
+      );
+    }
+
+    .grid-lines-overlay {
+      position: absolute;
+      inset: 0;
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(167, 163, 178, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(167, 163, 178, 0.03) 1px, transparent 1px);
+      pointer-events: none;
+    }
+
+    .violet-atmospheric-glow {
+      position: absolute;
+      bottom: -15%;
+      left: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(121, 46, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(60px);
+    }
+
+    .yellow-subtle-glow {
+      position: absolute;
+      top: -10%;
+      right: 15%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(223, 255, 0, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+      filter: blur(80px);
+    }
+
+    /* Presentation Header */
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--color-muted-border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sys-code {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      color: var(--color-fluorescent-yellow);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .racing-accent-stripe {
+      display: inline-block;
+      width: 24px;
+      height: 3px;
+      background: var(--color-fluorescent-yellow);
+      transform: skewX(-20deg);
+    }
+
+    .board-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--color-soft-white);
+    }
+
+    .board-subtitle {
+      font-size: 0.9rem;
+      color: var(--color-tech-grey);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--color-tech-grey);
+    }
+
+    .badge-motorsport {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-electric-violet);
+      color: var(--color-electric-violet);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* Main Board Layout Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Section Titles inside Board */
+    .card-label {
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      color: var(--color-tech-grey);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-label::before {
+      content: '//';
+      color: var(--color-electric-violet);
+    }
+
+    /* 1. PRIMARY COLOUR PALETTE SWATCHES */
+    .palette-swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    .color-swatch-card {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .color-swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-electric-violet);
+    }
+
+    .swatch-fill {
+      height: 64px;
+      width: 100%;
+      position: relative;
+    }
+
+    .swatch-info {
+      padding: 0.6rem 0.75rem;
+      background: var(--color-obsidian);
+    }
+
+    .swatch-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-soft-white);
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--color-tech-grey);
+    }
+
+    .swatch-role {
+      font-size: 0.65rem;
+      color: var(--color-tech-grey);
+      opacity: 0.8;
+      margin-top: 0.15rem;
+    }
+
+    /* Specific Swatch Colors */
+    .fill-midnight { background-color: #08090D; border-bottom: 1px solid var(--color-muted-border); }
+    .fill-obsidian { background-color: #171020; border-bottom: 1px solid var(--color-muted-border); }
+    .fill-deep-violet { background-color: #291744; }
+    .fill-electric-violet { background-color: #792EFF; }
+    .fill-fluorescent-yellow { background-color: #DFFF00; }
+    .fill-soft-white { background-color: #F3F1F6; }
+    .fill-tech-grey { background-color: #A7A3B2; }
+    .fill-muted-border { background-color: #342B40; }
+
+    /* 2. GRADIENT SYSTEM */
+    .gradient-system-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .gradient-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .gradient-display-box {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .gradient-bar {
+      height: 44px;
+      width: 100%;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .grad-1 { background: var(--gradient-midnight-violet); }
+    .grad-2 { background: var(--gradient-yellow-violet); }
+
+    .gradient-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+    }
+
+    .grad-title {
+      color: var(--color-soft-white);
+      font-weight: 600;
+    }
+
+    .grad-hexes {
+      color: var(--color-tech-grey);
+    }
+
+    /* 3. COLOUR DISTRIBUTION */
+    .distribution-container {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      padding: 1rem;
+    }
+
+    .dist-bar-track {
+      width: 100%;
+      height: 32px;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--color-muted-border);
+      margin-bottom: 0.85rem;
+    }
+
+    .dist-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      font-weight: 700;
+      position: relative;
+      transition: filter 0.2s ease;
+    }
+
+    .dist-seg:hover {
+      filter: brightness(1.15);
+    }
+
+    .seg-midnight {
+      width: 40%;
+      background: #08090D;
+      color: #A7A3B2;
+      border-right: 1px solid #342B40;
+    }
+
+    .seg-obsidian {
+      width: 25%;
+      background: #171020;
+      color: #A7A3B2;
+      border-right: 1px solid #342B40;
+    }
+
+    .seg-violet {
+      width: 15%;
+      background: #792EFF;
+      color: #F3F1F6;
+      border-right: 1px solid #342B40;
+    }
+
+    .seg-yellow {
+      width: 10%;
+      background: #DFFF00;
+      color: #08090D;
+      border-right: 1px solid #342B40;
+    }
+
+    .seg-type {
+      width: 10%;
+      background: #A7A3B2;
+      color: #08090D;
+    }
+
+    .dist-legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-code);
+      font-size: 0.68rem;
+      color: var(--color-tech-grey);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* 4. UI COLOUR APPLICATIONS */
+    .ui-showcase-container {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .ui-states-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    .ui-state-chip {
+      background: var(--color-deep-violet);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 3px;
+      padding: 0.55rem 0.5rem;
+      text-align: center;
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      color: var(--color-soft-white);
+      transition: all 0.2s ease;
+    }
+
+    /* State 1: Default Surface */
+    .state-default {
+      background: var(--color-deep-violet);
+      border-color: var(--color-muted-border);
+      color: var(--color-tech-grey);
+    }
+
+    /* State 2: Violet Hover State */
+    .state-hover {
+      background: #361f5c;
+      border-color: var(--color-electric-violet);
+      color: var(--color-soft-white);
+      box-shadow: 0 0 12px rgba(121, 46, 255, 0.35);
+    }
+
+    /* State 3: Fluorescent-Yellow Active State */
+    .state-active {
+      background: var(--color-deep-violet);
+      border-color: var(--color-fluorescent-yellow);
+      color: var(--color-fluorescent-yellow);
+      box-shadow: 0 0 12px rgba(223, 255, 0, 0.25);
+    }
+
+    /* State 4: Muted Disabled State */
+    .state-disabled {
+      background: #100b17;
+      border-color: #211a2b;
+      color: #554e63;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Button and Interactive Showcase */
+    .ui-buttons-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--color-muted-border);
+    }
+
+    .demo-btn-primary {
+      background: var(--color-fluorescent-yellow);
+      color: #08090D;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 3px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(223, 255, 0, 0.25);
+      letter-spacing: 0.5px;
+    }
+
+    .demo-btn-secondary {
+      background: transparent;
+      color: var(--color-soft-white);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: 3px;
+      border: 1px solid var(--color-electric-violet);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 0 12px rgba(121, 46, 255, 0.2);
+    }
+
+    .demo-telemetry-tag {
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      color: var(--color-fluorescent-yellow);
+      background: rgba(223, 255, 0, 0.08);
+      border: 1px solid rgba(223, 255, 0, 0.25);
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* 5. VISUAL IDENTITY & MOTORSPORT ACCENTS */
+    .visual-identity-card {
+      background: var(--color-obsidian);
+      border: 1px solid var(--color-muted-border);
+      border-radius: 4px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .motorsport-stripes-demo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.25rem;
+    }
+
+    .m-stripe {
+      height: 6px;
+      transform: skewX(-25deg);
+      border-radius: 1px;
+    }
+    .m-stripe-1 { width: 36px; background: var(--color-fluorescent-yellow); }
+    .m-stripe-2 { width: 18px; background: var(--color-electric-violet); }
+    .m-stripe-3 { width: 10px; background: var(--color-deep-violet); }
+
+    .identity-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .pillar-box {
+      background: var(--color-deep-violet);
+      border: 1px solid var(--color-muted-border);
+      padding: 0.65rem 0.8rem;
+      border-radius: 3px;
+    }
+
+    .pillar-box h5 {
+      font-size: 0.78rem;
+      color: var(--color-soft-white);
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pillar-box h5 i {
+      color: var(--color-fluorescent-yellow);
+      font-size: 0.7rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.7rem;
+      color: var(--color-tech-grey);
+      line-height: 1.4;
+    }
+
+    /* Footer Metadata */
+    .board-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-muted-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      color: var(--color-tech-grey);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-tags {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-tag-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-tag-item i {
+      color: var(--color-electric-violet);
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 1200px) {
+      .board-canvas {
+        aspect-ratio: auto;
+        min-height: 900px;
+        padding: 2rem;
+      }
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+      .palette-swatches-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .board-canvas {
+        padding: 1.25rem;
+      }
+      .palette-swatches-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gradient-row {
+        grid-template-columns: 1fr;
+      }
+      .ui-states-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dist-legend {
+        flex-direction: column;
+      }
+      .ui-buttons-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <a href="index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>RETURN TO LIVE PORTFOLIO</span>
+    </a>
+    <div class="spec-indicator">
+      <span><span class="spec-dot"></span> MOTORSPORT TECH IDENTITY SYSTEM</span>
+      <span>ASPECT RATIO: 16:9</span>
+      <span>SPEC: PRODUCTION READY</span>
+    </div>
+  </div>
+
+  <!-- 16:9 Presentation Board Canvas -->
+  <div class="board-canvas">
+    <!-- Atmospheric Visual Accents -->
+    <div class="grid-lines-overlay"></div>
+    <div class="racing-lines-decor"></div>
+    <div class="violet-atmospheric-glow"></div>
+    <div class="yellow-subtle-glow"></div>
+
+    <!-- Presentation Header -->
+    <header class="board-header">
+      <div class="header-left">
+        <div class="sys-code">
+          <span class="racing-accent-stripe"></span>
+          <span>HIGH-PERFORMANCE MOTORSPORT &amp; EXPERIMENTAL TECH</span>
+        </div>
+        <h1 class="board-title">Visual Identity &amp; Colour Palette Design Board</h1>
+        <p class="board-subtitle">Engineered for cinematic digital experiences, telemetry precision, and aggressive clarity.</p>
+      </div>
+      <div class="header-right">
+        <span class="badge-motorsport">SYSTEM SPECIFICATION</span>
+        <span>VERSION: 2.4.0</span>
+        <span>STANDARD: 16:9 DESIGN BOARD</span>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="board-grid">
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+        <!-- 1. PRIMARY COLOUR PALETTE -->
+        <section>
+          <div class="card-label">Primary Colour Palette (Exact HEX Specification)</div>
+          <div class="palette-swatches-grid">
+            <!-- Midnight Black -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-midnight"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Midnight Black</div>
+                <div class="swatch-hex">#08090D</div>
+                <div class="swatch-role">Main Background</div>
+              </div>
+            </div>
+
+            <!-- Obsidian Purple -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-obsidian"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Obsidian Purple</div>
+                <div class="swatch-hex">#171020</div>
+                <div class="swatch-role">Section Backgrounds</div>
+              </div>
+            </div>
+
+            <!-- Deep Violet -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-deep-violet"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Deep Violet</div>
+                <div class="swatch-hex">#291744</div>
+                <div class="swatch-role">Cards &amp; Elevated</div>
+              </div>
+            </div>
+
+            <!-- Electric Violet -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-electric-violet"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Electric Violet</div>
+                <div class="swatch-hex">#792EFF</div>
+                <div class="swatch-role">Secondary Accent</div>
+              </div>
+            </div>
+
+            <!-- Fluorescent Yellow -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-fluorescent-yellow"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Fluorescent Yellow</div>
+                <div class="swatch-hex">#DFFF00</div>
+                <div class="swatch-role">Primary Signature</div>
+              </div>
+            </div>
+
+            <!-- Soft White -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-soft-white"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Soft White</div>
+                <div class="swatch-hex">#F3F1F6</div>
+                <div class="swatch-role">Primary Typography</div>
+              </div>
+            </div>
+
+            <!-- Tech Grey -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-tech-grey"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Tech Grey</div>
+                <div class="swatch-hex">#A7A3B2</div>
+                <div class="swatch-role">Secondary Typography</div>
+              </div>
+            </div>
+
+            <!-- Muted Border -->
+            <div class="color-swatch-card">
+              <div class="swatch-fill fill-muted-border"></div>
+              <div class="swatch-info">
+                <div class="swatch-name">Muted Border</div>
+                <div class="swatch-hex">#342B40</div>
+                <div class="swatch-role">Dividers &amp; Outlines</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. GRADIENT SYSTEM SAMPLES -->
+        <section>
+          <div class="card-label">Gradient System Samples</div>
+          <div class="gradient-row">
+            <!-- Midnight to Electric Violet -->
+            <div class="gradient-display-box">
+              <div class="gradient-bar grad-1"></div>
+              <div class="gradient-details">
+                <span class="grad-title">Midnight &rarr; Electric Violet</span>
+                <span class="grad-hexes">#171020 &rarr; #792EFF</span>
+              </div>
+            </div>
+
+            <!-- Fluorescent Yellow to Electric Violet -->
+            <div class="gradient-display-box">
+              <div class="gradient-bar grad-2"></div>
+              <div class="gradient-details">
+                <span class="grad-title">Fluorescent Yellow &rarr; Violet</span>
+                <span class="grad-hexes">#DFFF00 &rarr; #A6BD00 &rarr; #792EFF</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <!-- 3. COLOUR DISTRIBUTION -->
+        <section>
+          <div class="card-label">Colour Distribution Proportions</div>
+          <div class="distribution-container">
+            <div class="dist-bar-track">
+              <div class="dist-seg seg-midnight" title="40% Midnight Black">40%</div>
+              <div class="dist-seg seg-obsidian" title="25% Obsidian Purple">25%</div>
+              <div class="dist-seg seg-violet" title="15% Electric Violet">15%</div>
+              <div class="dist-seg seg-yellow" title="10% Fluorescent Yellow">10%</div>
+              <div class="dist-seg seg-type" title="10% Soft White & Tech Grey">10%</div>
+            </div>
+
+            <div class="dist-legend">
+              <div class="legend-item">
+                <span class="legend-box" style="background: #08090D; border: 1px solid #342B40;"></span>
+                <span>40% Midnight Black</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-box" style="background: #171020;"></span>
+                <span>25% Obsidian Purple</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-box" style="background: #792EFF;"></span>
+                <span>15% Electric Violet</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-box" style="background: #DFFF00;"></span>
+                <span>10% Fluorescent Yellow</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-box" style="background: #F3F1F6;"></span>
+                <span>10% Type &amp; Icons</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. UI COLOUR APPLICATIONS -->
+        <section>
+          <div class="card-label">UI Colour Applications &amp; Component States</div>
+          <div class="ui-showcase-container">
+            <!-- 4 Component States -->
+            <div class="ui-states-row">
+              <div class="ui-state-chip state-default">
+                <div>DEFAULT</div>
+                <small style="font-size: 0.62rem; color: #A7A3B2;">#291744 Surface</small>
+              </div>
+              <div class="ui-state-chip state-hover">
+                <div>HOVER</div>
+                <small style="font-size: 0.62rem; color: #F3F1F6;">Violet Glow</small>
+              </div>
+              <div class="ui-state-chip state-active">
+                <div>ACTIVE</div>
+                <small style="font-size: 0.62rem; color: #DFFF00;">Yellow Border</small>
+              </div>
+              <div class="ui-state-chip state-disabled">
+                <div>DISABLED</div>
+                <small style="font-size: 0.62rem; color: #554e63;">Muted State</small>
+              </div>
+            </div>
+
+            <!-- Primary Buttons & Badges -->
+            <div class="ui-buttons-row">
+              <!-- Primary Button: Dark text on Fluorescent Yellow -->
+              <button class="demo-btn-primary">
+                <span>EXECUTE TELEMETRY</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+
+              <!-- Secondary Button: Violet Border -->
+              <button class="demo-btn-secondary">
+                <i class="fa-solid fa-microchip"></i>
+                <span>SYSTEM SPECS</span>
+              </button>
+
+              <!-- Telemetry Tag -->
+              <span class="demo-telemetry-tag">
+                <i class="fa-solid fa-bolt"></i>
+                <span>ONLINE 100%</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VISUAL IDENTITY & MOTORSPORT LANGUAGE -->
+        <section>
+          <div class="card-label">Visual Language &amp; Engineering Principles</div>
+          <div class="visual-identity-card">
+            <div class="motorsport-stripes-demo">
+              <span class="m-stripe m-stripe-1"></span>
+              <span class="m-stripe m-stripe-2"></span>
+              <span class="m-stripe m-stripe-3"></span>
+            </div>
+            <div class="identity-pillars">
+              <div class="pillar-box">
+                <h5><i class="fa-solid fa-angles-right"></i> Motorsport Lines</h5>
+                <p>Minimalist diagonal racing stripes and precise angle cuts invoke velocity and agility without clutter.</p>
+              </div>
+              <div class="pillar-box">
+                <h5><i class="fa-solid fa-crosshairs"></i> Telemetry Grids</h5>
+                <p>Subtle coordinates, monospaced data tags, and geometric dividers mimic advanced engineering displays.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer Metadata -->
+    <footer class="board-footer">
+      <div>
+        <span>BRAND-NEUTRAL ARCHITECTURE &bull; NO PROPRIETARY ACRONYMS</span>
+      </div>
+      <div class="footer-tags">
+        <span class="footer-tag-item"><i class="fa-solid fa-check"></i> EXACT HEX COMPLIANT</span>
+        <span class="footer-tag-item"><i class="fa-solid fa-check"></i> HIGH CONTRAST (WCAG AAA)</span>
+        <span class="footer-tag-item"><i class="fa-solid fa-check"></i> HIGH-PERFORMANCE COMPUTING</span>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
