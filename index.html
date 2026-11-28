@@ -23,7 +23,7 @@
   
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="motorsport">
+<body data-theme="dark">
   <!-- Subtle Background Grid & Atmospheric Lighting -->
   <div class="bg-grid-overlay"></div>
   <div class="racing-stripes-background"></div>
@@ -61,8 +61,8 @@
         </a>
 
         <!-- Palette Switcher Drawer Trigger -->
-        <button id="theme-btn" class="icon-btn" title="Toggle Visual Themes" aria-label="Toggle Theme">
-          <i class="fa-solid fa-palette"></i>
+        <button id="theme-btn" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+          <i id="theme-icon" class="fa-solid fa-sun"></i>
         </button>
 
         <a href="#contact" class="btn btn-primary btn-sm">
@@ -889,45 +889,7 @@
     </section>
   </main>
 
-  <!-- PALETTE DRAWER / MODAL -->
-  <div class="palette-drawer" id="palette-drawer">
-    <div class="drawer-header">
-      <h4><i class="fa-solid fa-palette"></i> Explore Color Variations</h4>
-      <button id="close-drawer-btn" class="close-btn">&times;</button>
-    </div>
-    <p class="drawer-desc">Click any preset to preview the portfolio with different visual identities:</p>
-    <div class="palette-options">
-      <button class="palette-opt active" data-set-theme="motorsport">
-        <span class="swatch swatch-motorsport"></span>
-        <div class="swatch-info">
-          <strong>Motorsport Tech (Active)</strong>
-          <small>Midnight + Electric Violet + Fluorescent Yellow</small>
-        </div>
-      </button>
-      <button class="palette-opt" data-set-theme="emerald">
-        <span class="swatch swatch-emerald"></span>
-        <div class="swatch-info">
-          <strong>Emerald Industrial</strong>
-          <small>Obsidian + Forest Emerald + Gold</small>
-        </div>
-      </button>
-      <button class="palette-opt" data-set-theme="cyber-slate">
-        <span class="swatch swatch-slate"></span>
-        <div class="swatch-info">
-          <strong>Cyber Slate &amp; Cyan</strong>
-          <small>Dark Slate + Electric Cyan + Silver</small>
-        </div>
-      </button>
-      <button class="palette-opt" data-set-theme="amber-bronze">
-        <span class="swatch swatch-amber"></span>
-        <div class="swatch-info">
-          <strong>Amber &amp; Carbon</strong>
-          <small>Carbon Black + Warm Amber + Orange</small>
-        </div>
-      </button>
-    </div>
-  </div>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <!-- PALETTE DRAWER REMOVED -->
 
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast" class="toast"></div>

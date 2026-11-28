@@ -7,117 +7,71 @@
    1. CSS VARIABLES & THEMES
    -------------------------------------------------------------------------- */
 :root,
-body[data-theme="motorsport"] {
-  /* High-Performance Motorsport Exact Specification Palette */
-  --bg-deep: #08090D;                /* Midnight Black (main background) */
-  --bg-surface: #171020;             /* Obsidian Purple (section backgrounds) */
-  --bg-card: #291744;                /* Deep Violet (cards and elevated surfaces) */
-  --bg-card-hover: #351f57;
-  --bg-card-glass: rgba(41, 23, 68, 0.85);
+body[data-theme="dark"] {
+  --bg-deep: #08090D;
+  --bg-surface: #12131C;
+  --bg-card: #181926;
+  --bg-card-hover: #222436;
+  --bg-card-glass: rgba(24, 25, 38, 0.85);
 
-  /* Border Tones */
-  --border-subtle: #342B40;          /* Muted Border (dividers and outlines) */
-  --border-card: #3d324d;
-  --border-highlight: #792EFF;       /* Electric Violet Highlight */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.12);
+  --border-highlight: #792EFF;
 
-  /* Accents */
-  --accent-primary: #792EFF;         /* Electric Violet (secondary accent and highlights) */
+  --accent-primary: #792EFF;
   --accent-primary-light: #9d61ff;
   --accent-primary-dark: #5816cc;
   --accent-primary-glow: rgba(121, 46, 255, 0.28);
 
-  --accent-signature: #DFFF00;       /* Fluorescent Yellow (primary signature accent) */
+  --accent-signature: #DFFF00;
   --accent-signature-dark: #A6BD00;
   --accent-signature-glow: rgba(223, 255, 0, 0.28);
 
-  /* Typography Colors */
-  --text-main: #F3F1F6;              /* Soft White (primary typography) */
-  --text-muted: #A7A3B2;             /* Tech Grey (secondary typography and icons) */
+  --text-main: #F3F1F6;
+  --text-muted: #A7A3B2;
   --text-dim: #777184;
-  --text-dark: #08090D;              /* Dark text for Fluorescent Yellow button */
+  --text-dark: #08090D;
 
-  /* Gradients */
-  --gradient-midnight-violet: linear-gradient(135deg, #171020 0%, #792EFF 100%);
+  --gradient-midnight-violet: linear-gradient(135deg, #12131C 0%, #792EFF 100%);
   --gradient-yellow-violet: linear-gradient(135deg, #DFFF00 0%, #A6BD00 48%, #792EFF 100%);
 
-  /* Atmospheric Lighting */
   --glow-1-color: rgba(121, 46, 255, 0.16);
   --glow-2-color: rgba(223, 255, 0, 0.08);
 }
 
-/* Alternate Theme: Emerald Industrial */
-body[data-theme="emerald"] {
-  --bg-deep: #060b09;
-  --bg-surface: #0b1511;
-  --bg-card: #0f1e19;
-  --bg-card-hover: #142821;
-  --bg-card-glass: rgba(15, 30, 25, 0.85);
-  --border-subtle: rgba(16, 185, 129, 0.16);
-  --border-card: rgba(16, 185, 129, 0.25);
-  --border-highlight: rgba(16, 185, 129, 0.55);
-  --accent-primary: #10b981;
-  --accent-primary-light: #34d399;
-  --accent-primary-dark: #059669;
-  --accent-primary-glow: rgba(16, 185, 129, 0.25);
-  --accent-signature: #d4af37;
-  --accent-signature-dark: #b89728;
-  --accent-signature-glow: rgba(212, 175, 55, 0.25);
-  --text-main: #f0fdf4;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --text-dark: #060b09;
-  --glow-1-color: rgba(16, 185, 129, 0.15);
-  --glow-2-color: rgba(212, 175, 55, 0.08);
-}
+/* ==========================================================================
+   LIGHT MODE: ALL DARK COMPONENTS TURN WHITE, TEXT TURNS DARK/OPPOSITE
+   ========================================================================== */
+body[data-theme="light"] {
+  --bg-deep: #FFFFFF;
+  --bg-surface: #F8F9FA;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F3F5;
+  --bg-card-glass: rgba(255, 255, 255, 0.92);
 
-/* Alternate Theme: Cyber Slate & Cyan */
-body[data-theme="cyber-slate"] {
-  --bg-deep: #07090e;
-  --bg-surface: #0c1017;
-  --bg-card: #111722;
-  --bg-card-hover: #182130;
-  --bg-card-glass: rgba(17, 23, 34, 0.85);
-  --border-subtle: rgba(56, 189, 248, 0.15);
-  --border-card: rgba(56, 189, 248, 0.24);
-  --border-highlight: rgba(56, 189, 248, 0.5);
-  --accent-primary: #0284c7;
-  --accent-primary-light: #38bdf8;
-  --accent-primary-dark: #0369a1;
-  --accent-primary-glow: rgba(56, 189, 248, 0.25);
-  --accent-signature: #38bdf8;
-  --accent-signature-dark: #0284c7;
-  --accent-signature-glow: rgba(56, 189, 248, 0.25);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --text-dark: #07090e;
-  --glow-1-color: rgba(2, 132, 199, 0.15);
-  --glow-2-color: rgba(56, 189, 248, 0.08);
-}
+  --border-subtle: #E2E8F0;
+  --border-card: #E2E8F0;
+  --border-highlight: #792EFF;
 
-/* Alternate Theme: Amber & Carbon */
-body[data-theme="amber-bronze"] {
-  --bg-deep: #0c0a07;
-  --bg-surface: #14110b;
-  --bg-card: #1c170f;
-  --bg-card-hover: #262015;
-  --bg-card-glass: rgba(28, 23, 15, 0.85);
-  --border-subtle: rgba(245, 158, 11, 0.15);
-  --border-card: rgba(245, 158, 11, 0.24);
-  --border-highlight: rgba(245, 158, 11, 0.5);
-  --accent-primary: #d97706;
-  --accent-primary-light: #f59e0b;
-  --accent-primary-dark: #b45309;
-  --accent-primary-glow: rgba(245, 158, 11, 0.25);
-  --accent-signature: #fbbf24;
-  --accent-signature-dark: #d97706;
-  --accent-signature-glow: rgba(251, 191, 36, 0.25);
-  --text-main: #fffbeb;
-  --text-muted: #a8a29e;
-  --text-dim: #78716c;
-  --text-dark: #0c0a07;
-  --glow-1-color: rgba(217, 119, 6, 0.15);
-  --glow-2-color: rgba(251, 191, 36, 0.08);
+  --accent-primary: #792EFF;
+  --accent-primary-light: #9d61ff;
+  --accent-primary-dark: #5816cc;
+  --accent-primary-glow: rgba(121, 46, 255, 0.12);
+
+  --accent-signature: #6D28D9;
+  --accent-signature-dark: #4C1D95;
+  --accent-signature-glow: rgba(109, 40, 217, 0.15);
+
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #64748B;
+  --text-dark: #FFFFFF;
+
+  --gradient-midnight-violet: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 100%);
+  --gradient-yellow-violet: linear-gradient(135deg, #6D28D9 0%, #792EFF 100%);
+
+  --glow-1-color: rgba(121, 46, 255, 0.04);
+  --glow-2-color: rgba(121, 46, 255, 0.02);
 }
 
 /* Base Typographic & Metric Tokens */
@@ -1873,4 +1827,207 @@ body {
 .hero-visual {
   position: relative;
   z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE COMPONENT OVERRIDES
+   -------------------------------------------------------------------------- */
+body[data-theme="light"] {
+  color-scheme: light;
+}
+
+body[data-theme="light"] .navbar {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+body[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+body[data-theme="light"] .nav-link {
+  color: #334155;
+}
+
+body[data-theme="light"] .nav-link:hover,
+body[data-theme="light"] .nav-link.active {
+  color: #792EFF;
+}
+
+body[data-theme="light"] .brand-logo {
+  color: #0F172A;
+}
+
+body[data-theme="light"] .hero-section {
+  background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.88) 0%, rgba(248, 249, 250, 0.96) 80%);
+}
+
+body[data-theme="light"] .hero-content {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+}
+
+body[data-theme="light"] .status-badge {
+  background: rgba(121, 46, 255, 0.08);
+  border-color: rgba(121, 46, 255, 0.25);
+}
+
+body[data-theme="light"] .status-text {
+  color: #1E293B;
+}
+
+body[data-theme="light"] .status-pulse {
+  background-color: #792EFF;
+  box-shadow: 0 0 10px #792EFF;
+}
+
+body[data-theme="light"] .badge-tag {
+  background: #FFFFFF;
+  color: #792EFF;
+  border-color: rgba(121, 46, 255, 0.3);
+}
+
+body[data-theme="light"] .hero-name {
+  color: #0F172A;
+  text-shadow: none;
+}
+
+body[data-theme="light"] .glow-text {
+  text-shadow: none;
+}
+
+body[data-theme="light"] .typing-container {
+  color: #0F172A;
+}
+
+body[data-theme="light"] .typed-text {
+  color: #792EFF;
+}
+
+body[data-theme="light"] .cursor {
+  background-color: #792EFF;
+}
+
+body[data-theme="light"] .hero-description strong.highlight-yellow {
+  color: #6D28D9;
+}
+
+body[data-theme="light"] .hero-description strong.highlight-violet {
+  color: #792EFF;
+}
+
+body[data-theme="light"] .btn-glass {
+  background: #FFFFFF;
+  color: #1E293B;
+  border-color: #CBD5E1;
+}
+
+body[data-theme="light"] .btn-glass:hover {
+  background: #F1F5F9;
+  border-color: #792EFF;
+  color: #792EFF;
+}
+
+body[data-theme="light"] .btn-primary {
+  background: #792EFF;
+  color: #FFFFFF;
+  border-color: #792EFF;
+}
+
+body[data-theme="light"] .btn-primary:hover {
+  background: #6D28D9;
+  color: #FFFFFF;
+}
+
+body[data-theme="light"] .btn-secondary {
+  background: #FFFFFF;
+  color: #1E293B;
+  border-color: #CBD5E1;
+}
+
+body[data-theme="light"] .social-icon,
+body[data-theme="light"] .social-pill {
+  background: #FFFFFF;
+  color: #334155;
+  border-color: #CBD5E1;
+}
+
+body[data-theme="light"] .social-icon:hover,
+body[data-theme="light"] .social-pill:hover {
+  background: #F1F5F9;
+  color: #792EFF;
+  border-color: #792EFF;
+}
+
+body[data-theme="light"] .metric-card,
+body[data-theme="light"] .flip-card-front,
+body[data-theme="light"] .flip-card-back,
+body[data-theme="light"] .timeline-card,
+body[data-theme="light"] .achievement-card,
+body[data-theme="light"] .academic-card,
+body[data-theme="light"] .skill-category,
+body[data-theme="light"] .contact-card,
+body[data-theme="light"] .contact-form-card,
+body[data-theme="light"] .sem-box,
+body[data-theme="light"] .avatar-frame {
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-color: #E2E8F0;
+}
+
+body[data-theme="light"] .flip-card-back {
+  background: #F8F9FA;
+}
+
+body[data-theme="light"] .metric-num {
+  color: #0F172A;
+}
+
+body[data-theme="light"] .metric-label {
+  color: #64748B;
+}
+
+body[data-theme="light"] .project-tag,
+body[data-theme="light"] .skill-chip,
+body[data-theme="light"] .tech-pill,
+body[data-theme="light"] .honors-badge {
+  background: #F1F5F9;
+  color: #334155;
+  border-color: #E2E8F0;
+}
+
+body[data-theme="light"] .bg-grid-overlay {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+body[data-theme="light"] .racing-stripes-background {
+  opacity: 0.02;
+}
+
+body[data-theme="light"] .footer {
+  background: #F8F9FA;
+  border-top: 1px solid #E2E8F0;
+  color: #475569;
+}
+
+body[data-theme="light"] .footer-logo,
+body[data-theme="light"] .footer p {
+  color: #334155;
+}
+
+body[data-theme="light"] .form-input,
+body[data-theme="light"] .form-textarea {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #CBD5E1;
+}
+
+body[data-theme="light"] .form-input:focus,
+body[data-theme="light"] .form-textarea:focus {
+  border-color: #792EFF;
+  box-shadow: 0 0 0 3px rgba(121, 46, 255, 0.15);
 }

@@ -1,6 +1,7 @@
 /**
  * "Silk" - Animated WebGL1 Flow Shader Background
  * Generated per 21st.dev Shader Builder specification
+ * Supports Dynamic Dark Mode & Light Mode (White Silk)
  */
 (function () {
   function initShader() {
@@ -231,7 +232,7 @@
       '        float ripple = sin(',
       '          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);',
       '        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;',
-      '      } ',
+      '      }',
       '    }',
       '  }',
       '',
@@ -331,7 +332,8 @@
     const uSpaceLoc = gl.getUniformLocation(program, 'u_space');
     const uCursorLoc = gl.getUniformLocation(program, 'u_cursor');
 
-    const colors = new Float32Array([
+    // 1. Dark Mode Colors: #02010A, #04052E, #3D2C8D, #916BBF
+    const darkColors = new Float32Array([
       0.008, 0.004, 0.039,
       0.016, 0.020, 0.180,
       0.239, 0.173, 0.553,
@@ -341,7 +343,28 @@
       0.0, 0.0, 0.0,
       0.0, 0.0, 0.0
     ]);
-    gl.uniform3fv(uColorsLoc, colors);
+
+    // 2. Light Mode Colors (Dark components turn pure white / pearlescent silk)
+    const lightColors = new Float32Array([
+      1.000, 1.000, 1.000, // #FFFFFF (pure white base replaces dark)
+      0.957, 0.960, 0.980, // #F4F5FA (bright crisp silk)
+      0.898, 0.867, 0.980, // #E5DDF9 (soft pearlescent lavender)
+      0.753, 0.651, 0.941, // #C0A6F0 (gentle silk lilac)
+      0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0
+    ]);
+
+    function updateColors() {
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+      gl.uniform3fv(uColorsLoc, isLight ? lightColors : darkColors);
+    }
+    updateColors();
+
+    // Listen for theme attribute changes on body
+    const observer = new MutationObserver(updateColors);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
 
     gl.uniform4f(uShapeLoc, 1.26, 0.28, 0.50, 0.00);
     gl.uniform4f(uSurfaceLoc, 2.40, 1.11, 0.00, 1.00);

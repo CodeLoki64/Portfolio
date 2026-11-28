@@ -191,52 +191,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 10. THEME / PALETTE DRAWER & SWITCHER
+  // 10. LIGHT / DARK MODE TOGGLE
   const themeBtn = document.getElementById('theme-btn');
-  const paletteDrawer = document.getElementById('palette-drawer');
-  const drawerBackdrop = document.getElementById('drawer-backdrop');
-  const closeDrawerBtn = document.getElementById('close-drawer-btn');
-  const paletteOpts = document.querySelectorAll('.palette-opt');
+  const themeIcon = document.getElementById('theme-icon');
 
-  function openDrawer() {
-    paletteDrawer.classList.add('open');
-    drawerBackdrop.classList.add('active');
-  }
-
-  function closeDrawer() {
-    paletteDrawer.classList.remove('open');
-    drawerBackdrop.classList.remove('active');
-  }
-
-  if (themeBtn && paletteDrawer) {
-    themeBtn.addEventListener('click', openDrawer);
-    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
-
-    // Load saved theme or default to motorsport
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'motorsport';
-    setTheme(savedTheme);
-
-    paletteOpts.forEach(opt => {
-      opt.addEventListener('click', () => {
-        const selectedTheme = opt.getAttribute('data-set-theme');
-        setTheme(selectedTheme);
-        showToast(`🎨 Theme: ${selectedTheme.toUpperCase()}`);
-        closeDrawer();
-      });
-    });
-  }
-
-  function setTheme(themeName) {
-    document.body.setAttribute('data-theme', themeName);
-    localStorage.setItem('portfolio-theme', themeName);
-
-    paletteOpts.forEach(opt => {
-      if (opt.getAttribute('data-set-theme') === themeName) {
-        opt.classList.add('active');
+  function applyTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem('portfolio-theme', theme);
+    if (themeIcon) {
+      if (theme === 'light') {
+        themeIcon.className = 'fa-solid fa-moon';
+        if (themeBtn) themeBtn.setAttribute('title', 'Switch to Dark Mode');
       } else {
-        opt.classList.remove('active');
+        themeIcon.className = 'fa-solid fa-sun';
+        if (themeBtn) themeBtn.setAttribute('title', 'Switch to Light Mode');
       }
+    }
+  }
+
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = document.body.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      showToast(next === 'light' ? '☀️ Switched to Light Mode' : '🌙 Switched to Dark Mode');
     });
   }
 });
