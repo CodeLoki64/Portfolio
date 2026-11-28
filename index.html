@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farhan Anwar Wali | Portfolio — AI/ML & Systems Engineer</title>
+  <meta name="description" content="Portfolio of Farhan Anwar Wali — B.Tech CSE student, DSA problem solver, backend developer, and aspiring Agentic AI & Image Recognition systems engineer.">
+  <meta name="keywords" content="Farhan Anwar Wali, CodeLoki64, Portfolio, B.Tech CSE, DSA Java, FastAPI, Machine Learning, Neurasync, Sentinel">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Farhan Anwar Wali | Portfolio">
+  <meta property="og:description" content="B.Tech CSE student, DSA problem solver, backend developer, and aspiring Agentic AI engineer.">
+  <meta property="og:image" content="assets/asset1.png">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="emerald">
+  <!-- Subtle Background Grid & Ambient Glows -->
+  <div class="bg-grid-overlay"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">FAW</span>
+        <span class="logo-dot">.</span>
+        <span class="logo-sub">APEX</span>
+        <span class="logo-bracket">]</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a>
+        <a href="#academics" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Academics</a>
+        <a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> Skills</a>
+        <a href="#projects" class="nav-link"><i class="fa-solid fa-code-fork"></i> Projects</a>
+        <a href="#achievements" class="nav-link"><i class="fa-solid fa-trophy"></i> Honors</a>
+        <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Palette Switcher Drawer Trigger -->
+        <button id="theme-btn" class="icon-btn" title="Toggle Theme Variations" aria-label="Toggle Theme">
+          <i class="fa-solid fa-palette"></i>
+        </button>
+        <a href="#contact" class="btn btn-outline btn-sm">
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-pulse"></span>
+            <span class="status-text">Available for Projects & Research</span>
+            <span class="badge-tag">BATCH 24-28</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="hero-name glow-text">Farhan Anwar Wali</span>
+          </h1>
+
+          <div class="typing-container">
+            <span class="typing-prefix">> </span>
+            <span class="typed-text" id="typed-text"></span>
+            <span class="cursor">&nbsp;</span>
+          </div>
+
+          <p class="hero-description">
+            B.Tech CSE student at Techno International Newtown, focused on 
+            <strong class="highlight-emerald">Data Structures & Algorithms (Java)</strong>, 
+            robust <strong class="highlight-emerald">FastAPI backend architectures</strong>, and pushing forward into 
+            <strong class="highlight-gold">Agentic AI</strong> &amp; <strong class="highlight-gold">Image Recognition systems</strong>. 
+            Team Lead for <strong class="highlight-orange">Neurasync</strong> &amp; competitive robotics innovator.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-laptop-code"></i>
+              <span>Featured Projects</span>
+            </a>
+            <a href="#achievements" class="btn btn-secondary">
+              <i class="fa-solid fa-award"></i>
+              <span>10+ Podium Finishes</span>
+            </a>
+            <button id="resume-btn" class="btn btn-glass" title="Download or preview resume">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Resume</span>
+            </button>
+          </div>
+
+          <div class="social-links-row">
+            <a href="https://github.com/CodeLoki64" target="_blank" rel="noopener noreferrer" class="social-icon" title="GitHub / CodeLoki64">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://leetcode.com/u/FarhanAnwar/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LeetCode / FarhanAnwar">
+              <i class="fa-solid fa-code"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/farhan-anwar-916593358/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:codeloki64@gmail.com" class="social-icon" title="Email Farhan">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-card-wrapper">
+            <div class="tech-crosshair top-left"></div>
+            <div class="tech-crosshair top-right"></div>
+            <div class="tech-crosshair bottom-left"></div>
+            <div class="tech-crosshair bottom-right"></div>
+
+            <div class="avatar-frame">
+              <img src="assets/asset1.png" alt="Farhan Anwar Wali portrait" class="avatar-image">
+              <div class="avatar-scanline"></div>
+              <div class="avatar-overlay-gradient"></div>
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="floating-badge badge-gpa">
+              <i class="fa-solid fa-chart-line"></i>
+              <div>
+                <span class="badge-label">CURRENT GPA</span>
+                <span class="badge-value">8.81 / 10.0</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-lead">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <span class="badge-label">TEAM LEAD</span>
+                <span class="badge-value">Neurasync &amp; 404 Bots</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="metric-data">
+            <h3 class="metric-number">8.81</h3>
+            <p class="metric-label">Cumulative GPA</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-code"></i></div>
+          <div class="metric-data">
+            <h3 class="metric-number">~100+</h3>
+            <p class="metric-label">LeetCode Problems Solved</p>
+          </div>
+        </div>
+        <div class="metric-card highlight-metric">
+          <div class="metric-icon"><i class="fa-solid fa-trophy"></i></div>
+          <div class="metric-data">
+            <h3 class="metric-number">10+</h3>
+            <p class="metric-label">Competition Podiums</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="metric-data">
+            <h3 class="metric-number">4+</h3>
+            <p class="metric-label">End-to-End Projects</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 01. PROFILE BRIEF</span>
+          <h2 class="section-title">Engineering with <span class="highlight-emerald">Mystery &amp; Precision</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <h3 class="about-subheading">Curious Developer, Problem Solver, Team Catalyst</h3>
+            <p class="about-p">
+              I am an undergraduate Computer Science and Engineering student at <strong>Techno International Newtown</strong> (Batch 2024–2028). My work sits at the crossroads of robust backend engineering, disciplined algorithmic problem-solving in <strong>Java</strong>, and exploratory machine learning systems.
+            </p>
+            <p class="about-p">
+              Beyond individual coding, I thrive in high-stakes environments—whether that is spearheading backend pipelines and team coordination for <strong>Neurasync</strong> (border security ML orchestration), piloting robotic arm navigation with <strong>"404 Bots Not Found"</strong> at Jadavpur University, or cracking flags across hidden backend layers in cybersecurity CTFs.
+            </p>
+            <p class="about-p">
+              My current engineering trajectory is aimed at <strong>Agentic AI architectures</strong> and <strong>high-precision Image Recognition systems</strong>—building intelligent agents that don't just predict, but act autonomously in real-world contexts.
+            </p>
+
+            <div class="philosophy-tags">
+              <span class="p-tag"><i class="fa-solid fa-bolt"></i> Vibe Coding &amp; Rapid AI Prototyping</span>
+              <span class="p-tag"><i class="fa-solid fa-people-group"></i> Cross-Disciplinary Leadership</span>
+              <span class="p-tag"><i class="fa-solid fa-bug-slash"></i> Security Mindset &amp; CTFs</span>
+            </div>
+          </div>
+
+          <div class="about-cards-col">
+            <div class="pillar-card">
+              <div class="pillar-icon gold-accent"><i class="fa-solid fa-brain"></i></div>
+              <div class="pillar-info">
+                <h4>Agentic AI &amp; Vision</h4>
+                <p>Evolving from classical ML algorithms to multi-agent reasoning, YOLO-powered CCTV intelligence, and automated visual processing pipelines.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon emerald-accent"><i class="fa-solid fa-server"></i></div>
+              <div class="pillar-info">
+                <h4>Backend &amp; Distributed APIs</h4>
+                <p>Building high-throughput services with FastAPI, PostgreSQL, WebSockets for sub-second alerting, and Redis/Celery queue management.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon orange-accent"><i class="fa-solid fa-robot"></i></div>
+              <div class="pillar-info">
+                <h4>Hardware &amp; Robotics</h4>
+                <p>Hands-on integration with self-balancing bots, robotic arm mechanics, and drone avionics for environmental 3D surveillance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS & EDUCATION SECTION -->
+    <section class="section academics-section" id="academics">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 02. ACADEMIC TRACK RECORD</span>
+          <h2 class="section-title">Education &amp; <span class="highlight-gold">Semester Performance</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="academics-container">
+          <div class="edu-main-card">
+            <div class="edu-badge"><i class="fa-solid fa-building-columns"></i> UNDERGRADUATE</div>
+            <div class="edu-body">
+              <div class="edu-title-row">
+                <div>
+                  <h3 class="edu-degree">Bachelor of Technology (B.Tech)</h3>
+                  <h4 class="edu-major">Computer Science and Engineering</h4>
+                  <p class="edu-college">Techno International Newtown <span class="edu-note">(formerly TIIT, Kolkata)</span></p>
+                </div>
+                <div class="edu-duration">
+                  <span class="badge-tag">2024 — 2028</span>
+                  <span class="cgpa-pill">Cumulative GPA: <strong>8.81</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="semester-performance">
+            <h4 class="perf-title"><i class="fa-solid fa-chart-simple"></i> Semester-by-Semester CGPA Breakdown</h4>
+            <div class="sem-grid">
+              <!-- Sem 1 -->
+              <div class="sem-card">
+                <div class="sem-header">
+                  <span class="sem-tag">SEMESTER 01</span>
+                  <span class="sem-grade high-grade">9.23</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 92.3%;"></div>
+                </div>
+                <span class="sem-status"><i class="fa-solid fa-check"></i> First Year Completed</span>
+              </div>
+
+              <!-- Sem 2 -->
+              <div class="sem-card highlight-sem">
+                <div class="sem-header">
+                  <span class="sem-tag">SEMESTER 02</span>
+                  <span class="sem-grade top-grade">9.41</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill gold-fill" style="width: 94.1%;"></div>
+                </div>
+                <span class="sem-status"><i class="fa-solid fa-star"></i> Peak Semester Score</span>
+              </div>
+
+              <!-- Sem 3 -->
+              <div class="sem-card">
+                <div class="sem-header">
+                  <span class="sem-tag">SEMESTER 03</span>
+                  <span class="sem-grade">8.50</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 85%;"></div>
+                </div>
+                <span class="sem-status"><i class="fa-solid fa-check"></i> Second Year Core</span>
+              </div>
+
+              <!-- Sem 4 -->
+              <div class="sem-card">
+                <div class="sem-header">
+                  <span class="sem-tag">SEMESTER 04</span>
+                  <span class="sem-grade">8.24</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 82.4%;"></div>
+                </div>
+                <span class="sem-status"><i class="fa-solid fa-check"></i> Second Year</span>
+              </div>
+            </div>
+            <p class="academics-footnote"><i class="fa-solid fa-circle-info"></i> Note: Semester scores verified from college transcripts. Current cumulative GPA: <strong>8.81 / 10.0</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 03. TECHNICAL CAPABILITIES</span>
+          <h2 class="section-title">The <span class="highlight-emerald">Engineering Arsenal</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Column 1: Core Programming & DSA -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon"><i class="fa-solid fa-code"></i></div>
+              <h3>Programming &amp; DSA</h3>
+            </div>
+            <p class="cat-desc">Strong foundation in object-oriented principles, memory management, and algorithmic optimization.</p>
+            <div class="skill-chips">
+              <span class="chip chip-gold"><i class="fa-brands fa-java"></i> Java (DSA Core)</span>
+              <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="chip"><i class="fa-solid fa-c"></i> C / C++</span>
+              <span class="chip"><i class="fa-solid fa-terminal"></i> LeetCode (~100+ Solved)</span>
+              <span class="chip"><i class="fa-solid fa-cubes"></i> Time &amp; Space Complexity</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Backend & Distributed Systems -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon"><i class="fa-solid fa-server"></i></div>
+              <h3>Backend Engineering</h3>
+            </div>
+            <p class="cat-desc">Constructing asynchronous, authenticated REST &amp; WebSocket APIs with relational and NoSQL databases.</p>
+            <div class="skill-chips">
+              <span class="chip chip-emerald"><i class="fa-solid fa-bolt"></i> FastAPI</span>
+              <span class="chip"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+              <span class="chip"><i class="fa-solid fa-leaf"></i> MongoDB</span>
+              <span class="chip"><i class="fa-solid fa-key"></i> JWT Authentication</span>
+              <span class="chip"><i class="fa-solid fa-network-wired"></i> WebSockets</span>
+              <span class="chip"><i class="fa-solid fa-layer-group"></i> Redis &amp; Celery</span>
+              <span class="chip"><i class="fa-solid fa-paper-plane"></i> Postman Testing</span>
+            </div>
+          </div>
+
+          <!-- Column 3: AI / ML & Computer Vision -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon"><i class="fa-solid fa-brain"></i></div>
+              <h3>AI, ML &amp; Vision</h3>
+            </div>
+            <p class="cat-desc">Active learning path heading into multi-agent systems and real-time computer vision inference.</p>
+            <div class="skill-chips">
+              <span class="chip chip-orange"><i class="fa-solid fa-robot"></i> Agentic AI Systems</span>
+              <span class="chip"><i class="fa-solid fa-eye"></i> YOLO (Yolo 26s)</span>
+              <span class="chip"><i class="fa-solid fa-font"></i> EasyOCR</span>
+              <span class="chip"><i class="fa-solid fa-video"></i> MediaMTX &amp; FFmpeg</span>
+              <span class="chip"><i class="fa-solid fa-chart-line"></i> Linear Regression &amp; Core ML</span>
+              <span class="chip"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Vibe Coding</span>
+            </div>
+          </div>
+
+          <!-- Column 4: Cybersecurity & Hardware -->
+          <div class="skill-category-card">
+            <div class="cat-header">
+              <div class="cat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>Security &amp; Hardware</h3>
+            </div>
+            <p class="cat-desc">Offensive &amp; defensive security diagnostics paired with hands-on robotic systems engineering.</p>
+            <div class="skill-chips">
+              <span class="chip chip-orange"><i class="fa-solid fa-flag"></i> CTF Challenges (Backend/JS)</span>
+              <span class="chip"><i class="fa-solid fa-radar"></i> OpenVAS &amp; Nmap</span>
+              <span class="chip"><i class="fa-solid fa-magnifying-glass"></i> Nikto &amp; ExploitDB</span>
+              <span class="chip"><i class="fa-solid fa-microchip"></i> Robotics (Self-Balancing / Robotic Arms)</span>
+              <span class="chip"><i class="fa-solid fa-helicopter"></i> Drone Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 04. PRODUCTION &amp; LABS</span>
+          <h2 class="section-title">Selected <span class="highlight-emerald">Engineering Projects</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: Sentinel -->
+          <article class="project-card highlight-card">
+            <div class="project-header">
+              <div class="project-type-tag"><i class="fa-solid fa-shield-virus"></i> AI VULNERABILITY SCANNER</div>
+              <span class="project-status status-local">Local Prototype</span>
+            </div>
+            
+            <h3 class="project-title">Sentinel: AI Vulnerability Checker</h3>
+            
+            <p class="project-desc">
+              An intelligent vulnerability assessment engine that analyzes target web platforms, scores overall vulnerability posture, ranks security defects by severity, and explains each finding alongside remediation guidelines.
+            </p>
+
+            <div class="project-highlights">
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Built primarily solo as a rapid vibe-coded security platform.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Integrates scanner engines (OpenVAS, Nmap, Nessus, Nikto, ExploitDB).</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Asynchronous task queueing with Redis &amp; Celery workers.</div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span>FastAPI</span>
+              <span>React 18</span>
+              <span>MongoDB</span>
+              <span>Redis</span>
+              <span>Celery</span>
+              <span>Nmap</span>
+              <span>OpenVAS</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/CodeLoki64/SENTINEL" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <i class="fa-brands fa-github"></i>
+                <span>View Repository</span>
+              </a>
+              <span class="project-metric"><i class="fa-solid fa-code-commit"></i> Full Source Available</span>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Neurasync -->
+          <article class="project-card featured-lead-card">
+            <div class="project-header">
+              <div class="project-type-tag tag-lead"><i class="fa-solid fa-users-gear"></i> TEAM LEAD &amp; BACKEND</div>
+              <span class="project-status status-active">Active In-Progress</span>
+            </div>
+            
+            <h3 class="project-title">Neurasync: ML Border Security Orchestration</h3>
+            
+            <p class="project-desc">
+              High-scale machine learning orchestration system working with real-time border security CCTV feeds. Automates intrusion detection, identifies anomaly patterns, and pushes instant push-alerts to security dispatch operators.
+            </p>
+
+            <div class="project-highlights">
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> <strong>My Role:</strong> Team Lead &amp; Core Backend Orchestration Architect.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> <strong>AI Engine:</strong> YOLO (26s) model paired with EasyOCR text extraction.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> <strong>Media &amp; Pipeline:</strong> MediaMTX + FFmpeg streaming into FastAPI with WebSockets.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> <strong>Team:</strong> Farhan (Lead), Priyanshu, Kanak, Premanshu, Ritam, Arin.</div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span>YOLO 26s</span>
+              <span>EasyOCR</span>
+              <span>FastAPI</span>
+              <span>PostgreSQL</span>
+              <span>WebSockets</span>
+              <span>MediaMTX</span>
+              <span>FFmpeg</span>
+              <span>JWT</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://youtu.be/0HgR3YHBaaA" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <i class="fa-brands fa-youtube"></i>
+                <span>Watch System Demo</span>
+              </a>
+              <span class="project-metric"><i class="fa-solid fa-tower-broadcast"></i> Live Demo Available</span>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Prahar Drone -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-type-tag"><i class="fa-solid fa-helicopter"></i> AUTONOMOUS HARDWARE</div>
+              <span class="project-status status-hold">Prototype Phase</span>
+            </div>
+            
+            <h3 class="project-title">Prahar: Aerial Surveillance Drone</h3>
+            
+            <p class="project-desc">
+              A collaborative drone hardware platform co-designed with engineering peers. Built with an architecture aimed at aerial imaging, terrain reconnaissance, and 3D spatial visualization of target environments.
+            </p>
+
+            <div class="project-highlights">
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Hardware fabrication and flight controller integration.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Conceptual framework for automated photogrammetry and 3D mapping.</div>
+              <div class="ph-item"><i class="fa-solid fa-angle-right"></i> Collaborative self-funded initiative.</div>
+            </div>
+
+            <div class="project-tech-stack">
+              <span>Drone Avionics</span>
+              <span>Hardware Assembly</span>
+              <span>Spatial Imaging</span>
+              <span>Telemetry</span>
+            </div>
+
+            <div class="project-footer">
+              <span class="badge-tag"><i class="fa-solid fa-microchip"></i> Hardware Initiative</span>
+              <span class="project-metric">R&amp;D Ongoing</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & COMPETITIONS SECTION -->
+    <section class="section achievements-section" id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 05. TRACK RECORD OF EXCELLENCE</span>
+          <h2 class="section-title">Honors &amp; <span class="highlight-gold">Competition Wins</span></h2>
+          <p class="section-subtext">Over 10 podium finishes across competitive coding, autonomous robotics, CTFs, and tech trivia.</p>
+          <div class="section-rule"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all">All Honors (11)</button>
+          <button class="filter-btn" data-filter="coding">Coding &amp; DSA</button>
+          <button class="filter-btn" data-filter="robotics">Robotics &amp; Hardware</button>
+          <button class="filter-btn" data-filter="security">CTF &amp; Quizzes</button>
+        </div>
+
+        <div class="awards-grid" id="awards-grid">
+          <!-- 1. Code Crafter 2026 (1st Place) -->
+          <div class="award-card gold-medal-card" data-category="coding">
+            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Code Crafter 2026</h3>
+              <p class="award-org">IMI Kolkata</p>
+              <p class="award-desc">High-level DSA &amp; algorithmic coding championship. Finished 1st place and awarded a <strong>₹20,000 Cash Prize</strong>.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge"><i class="fa-solid fa-indian-rupee-sign"></i> ₹20,000 Won</span>
+                <span class="tag-badge">DSA &amp; Logic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Prabuddha 2025: Cook Your Code (1st Place) -->
+          <div class="award-card gold-medal-card" data-category="coding">
+            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                <span class="award-year">2024–2025</span>
+              </div>
+              <h3 class="award-title">Cook Your Code — Prabuddha 2025</h3>
+              <p class="award-org">Annual College Tech Fest</p>
+              <p class="award-desc">Premier competitive programming contest testing speed, edge case handling, and optimal time complexities in DSA.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Competitive Coding</span>
+                <span class="tag-badge">DSA Champion</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. iLeads Managedia '26 (1st Place) -->
+          <div class="award-card gold-medal-card" data-category="coding">
+            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                <span class="award-year">2026–2027</span>
+              </div>
+              <h3 class="award-title">iLeads Managedia '26</h3>
+              <p class="award-org">Inter-College Tech Contest</p>
+              <p class="award-desc">Secured first place in intense timed programming challenge alongside teammate <strong>Asifur Rahman</strong>.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Team Programming</span>
+                <span class="tag-badge">Algorithm Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Control Craft, Jadavpur University (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="robotics">
+            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Control Craft — Jadavpur University</h3>
+              <p class="award-org">Jadavpur University Tech Fest</p>
+              <p class="award-desc">Built and programmed a robot equipped with a functional robotic arm navigating a dynamic road obstacle course. <strong>Led team "404 Bots Not Found"</strong>.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Team Lead</span>
+                <span class="tag-badge">Robotics Arm</span>
+                <span class="tag-badge">Autonomous Nav</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Srijan '25, Jadavpur University (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="robotics">
+            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2024–2025</span>
+              </div>
+              <h3 class="award-title">Balance Your Bot — Srijan '25</h3>
+              <p class="award-org">Jadavpur University</p>
+              <p class="award-desc">Engineered an inverted-pendulum self-balancing robot with active PID stabilization loops with team <strong>404 Bots Not Found</strong>.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">PID Stabilization</span>
+                <span class="tag-badge">Hardware Team</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Cipher Climb CTF (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="security">
+            <div class="medal-icon"><i class="fa-solid fa-shield-cat"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Cipher Climb: Cybersecurity CTF</h3>
+              <p class="award-org">Inter-College CTF Competition</p>
+              <p class="award-desc">Capture The Flag challenge. Deconstructed obfuscated JavaScript and inspected backend API endpoints to recover hidden flags with team <strong>Logicless Peeps</strong>.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Web Security</span>
+                <span class="tag-badge">Reverse Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Prabuddha 2026: Cook Your Code (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="coding">
+            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Cook Your Code — Prabuddha 2026</h3>
+              <p class="award-org">Annual College Tech Fest</p>
+              <p class="award-desc">Maintained back-to-back podium performance in the institute's flagship DSA competitive programming cup.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">DSA</span>
+                <span class="tag-badge">Podium Repeat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Logic Versa 2025 (3rd Place) -->
+          <div class="award-card bronze-medal-card" data-category="coding">
+            <div class="medal-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank bronze-rank">3RD PLACE PODIUM</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Logic Versa 2025</h3>
+              <p class="award-org">Logic &amp; Problem Solving Contest</p>
+              <p class="award-desc">Intensive algorithmic reasoning and mathematical logic building contest under tight time constraints.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Mathematical Logic</span>
+                <span class="tag-badge">Algorithms</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Prabuddha 2026: Tech Twister (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="security">
+            <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Tech Twister — Prabuddha 2026</h3>
+              <p class="award-org">Technical Trivia &amp; CS Fundamentals</p>
+              <p class="award-desc">Rapid buzzer quiz covering OS, computer networks, architecture, and technology trivia.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">CS Fundamentals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Prabuddha 2025: Tech Twister (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="security">
+            <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2024–2025</span>
+              </div>
+              <h3 class="award-title">Tech Twister — Prabuddha 2025</h3>
+              <p class="award-org">Technical Trivia &amp; Systems Quiz</p>
+              <p class="award-desc">Freshman-year podium showing breadth of computer science knowledge.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">Tech Trivia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Minerva 2025: Quiz (2nd Place) -->
+          <div class="award-card silver-medal-card" data-category="security">
+            <div class="medal-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="award-content">
+              <div class="award-meta">
+                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                <span class="award-year">2025–2026</span>
+              </div>
+              <h3 class="award-title">Minerva 2025 Tech Quiz</h3>
+              <p class="award-org">Minerva Fest</p>
+              <p class="award-desc">Multi-round intellectual tech quiz competing against colleges across the state.</p>
+              <div class="award-tag-row">
+                <span class="tag-badge">General &amp; Tech Quiz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CONNECT SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 06. TRANSMISSION CHANNEL</span>
+          <h2 class="section-title">Let's Build <span class="highlight-emerald">Something Extraordinary</span></h2>
+          <p class="section-subtext">Open to collaborations in AI/ML, backend engineering, competitive projects, and research internships.</p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-col">
+            <div class="contact-card">
+              <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="c-details">
+                <span class="c-label">DIRECT EMAIL</span>
+                <a href="mailto:codeloki64@gmail.com" class="c-val">codeloki64@gmail.com</a>
+              </div>
+              <button class="copy-btn" id="copy-email-btn" title="Copy email address" aria-label="Copy Email">
+                <i class="fa-regular fa-clone"></i>
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="c-icon"><i class="fa-brands fa-github"></i></div>
+              <div class="c-details">
+                <span class="c-label">GITHUB PROFILE</span>
+                <a href="https://github.com/CodeLoki64" target="_blank" rel="noopener noreferrer" class="c-val">github.com/CodeLoki64</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="c-icon"><i class="fa-solid fa-code"></i></div>
+              <div class="c-details">
+                <span class="c-label">LEETCODE PROFILE</span>
+                <a href="https://leetcode.com/u/FarhanAnwar/" target="_blank" rel="noopener noreferrer" class="c-val">leetcode.com/u/FarhanAnwar/</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="c-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="c-details">
+                <span class="c-label">LINKEDIN NETWORK</span>
+                <a href="https://www.linkedin.com/in/farhan-anwar-916593358/" target="_blank" rel="noopener noreferrer" class="c-val">farhan-anwar-916593358</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <form id="contact-form" class="tech-form">
+              <div class="form-group">
+                <label for="form-name"><span class="form-prefix">//</span> YOUR NAME</label>
+                <input type="text" id="form-name" required placeholder="e.g. Alex Morgan">
+              </div>
+
+              <div class="form-group">
+                <label for="form-email"><span class="form-prefix">//</span> YOUR EMAIL</label>
+                <input type="email" id="form-email" required placeholder="name@organization.com">
+              </div>
+
+              <div class="form-group">
+                <label for="form-subject"><span class="form-prefix">//</span> PURPOSE</label>
+                <input type="text" id="form-subject" required placeholder="Project Collaboration, Opportunity, or Question">
+              </div>
+
+              <div class="form-group">
+                <label for="form-message"><span class="form-prefix">//</span> MESSAGE</label>
+                <textarea id="form-message" rows="4" required placeholder="Write your message here..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <span>Dispatch Message</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PALETTE DRAWER / MODAL -->
+  <div class="palette-drawer" id="palette-drawer">
+    <div class="drawer-header">
+      <h4><i class="fa-solid fa-palette"></i> Explore Color Variations</h4>
+      <button id="close-drawer-btn" class="close-btn">&times;</button>
+    </div>
+    <p class="drawer-desc">Click any preset to preview the portfolio with different visual identities:</p>
+    <div class="palette-options">
+      <button class="palette-opt active" data-set-theme="emerald">
+        <span class="swatch swatch-emerald"></span>
+        <div class="swatch-info">
+          <strong>Emerald Industrial (Active)</strong>
+          <small>Obsidian + Forest Emerald + Antique Gold</small>
+        </div>
+      </button>
+      <button class="palette-opt" data-set-theme="cyber-slate">
+        <span class="swatch swatch-slate"></span>
+        <div class="swatch-info">
+          <strong>Cyber Slate &amp; Cyan</strong>
+          <small>Dark Slate + Electric Cyan + Silver</small>
+        </div>
+      </button>
+      <button class="palette-opt" data-set-theme="amber-bronze">
+        <span class="swatch swatch-amber"></span>
+        <div class="swatch-info">
+          <strong>Amber &amp; Carbon</strong>
+          <small>Carbon Black + Warm Amber + Burnt Orange</small>
+        </div>
+      </button>
+      <button class="palette-opt" data-set-theme="crimson-night">
+        <span class="swatch swatch-crimson"></span>
+        <div class="swatch-info">
+          <strong>Crimson Night</strong>
+          <small>Deep Obsidian + Neon Crimson + Rose Gold</small>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <div class="footer-logo">
+          <span class="logo-bracket">[</span> FAW // APEX <span class="logo-bracket">]</span>
+        </div>
+        <p class="footer-tagline">Designed with precision &bull; Built for high impact &bull; Ready for Vercel</p>
+      </div>
+      <div class="footer-right">
+        <p>&copy; 2026 Farhan Anwar Wali. All rights reserved.</p>
+        <a href="#hero" class="back-to-top" title="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
