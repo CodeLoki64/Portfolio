@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://codeloki64.github.io/Portfolio/sitemap.xml
+LLM: https://codeloki64.github.io/Portfolio/llms.txt

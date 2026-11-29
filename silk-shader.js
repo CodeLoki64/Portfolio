@@ -424,9 +424,12 @@
     });
   }
 
+  // Defer initialization to guarantee sub-second First Contentful Paint & LCP
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initShader);
+    window.addEventListener('load', () => {
+      setTimeout(initShader, 60);
+    });
   } else {
-    initShader();
+    setTimeout(initShader, 60);
   }
 })();

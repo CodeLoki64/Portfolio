@@ -646,8 +646,8 @@ body {
 /* Motorsport Angular Brackets */
 .racing-corner {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 25px;
+  height: 25px;
   border-color: var(--accent-signature);
   border-style: solid;
   pointer-events: none;
@@ -679,7 +679,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
   display: block;
 }
 
@@ -2030,4 +2030,374 @@ body[data-theme="light"] .form-input:focus,
 body[data-theme="light"] .form-textarea:focus {
   border-color: #792EFF;
   box-shadow: 0 0 0 3px rgba(121, 46, 255, 0.15);
+}
+
+
+/* ==========================================================================
+   ENHANCEMENTS: HERO ALIGNMENT, LIGHT MODE STANDOUT, TITLE MASK & AWARDS MEDIA
+   ========================================================================== */
+
+/* Brand Slot Placeholder */
+.brand-slot {
+  min-width: 100px;
+  height: 28px;
+}
+
+/* Upward Hero Portrait Alignment */
+@media (min-width: 992px) {
+  .hero-container {
+    align-items: center;
+  }
+  .hero-visual {
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* Remove Boxed Card On Hero Content */
+.hero-section {
+  position: relative;
+  background: radial-gradient(circle at 60% 40%, rgba(8, 9, 13, 0.72) 0%, rgba(2, 1, 10, 0.9) 100%);
+}
+
+body[data-theme="light"] .hero-section {
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.75) 0%, rgba(244, 245, 250, 0.88) 100%);
+}
+
+.hero-content {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+body[data-theme="light"] .hero-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* ==========================================================================
+   SECTION HEADERS: CLEAN VERTICAL ALIGNMENT & LIGHT MODE COLORS
+   ========================================================================== */
+.section-header {
+  margin-bottom: 2.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  color: var(--accent-signature);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  line-height: 1.4;
+}
+
+.section-title {
+  display: block;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.25;
+  margin-bottom: 0.85rem;
+}
+
+.section-rule {
+  width: 54px;
+  height: 3px;
+  background: var(--accent-signature);
+  border-radius: 2px;
+  transform: skewX(-20deg);
+  box-shadow: 0 0 10px var(--accent-signature-glow);
+}
+
+/* Light Mode Title Typography & Colors (Image 1 & 2 fixes) */
+body[data-theme="light"] .section-title {
+  color: #0F172A !important; /* Crisp deep dark slate */
+}
+
+body[data-theme="light"] .section-tag {
+  color: #7C3AED !important; /* Electric violet instead of neon yellow/muddy brown */
+}
+
+body[data-theme="light"] .section-rule {
+  background: #7C3AED !important;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.35) !important;
+}
+
+body[data-theme="light"] .highlight-yellow {
+  color: #7C3AED !important; /* Electric violet highlight (replaces muddy brown) */
+  text-shadow: none !important;
+}
+
+body[data-theme="light"] .highlight-violet {
+  color: #6D28D9 !important; /* Deep rich violet */
+  text-shadow: none !important;
+}
+
+body[data-theme="light"] .glow-text {
+  color: #0F172A !important;
+  text-shadow: none !important;
+}
+
+body[data-theme="light"] .hero-greeting {
+  color: #7C3AED !important;
+}
+
+/* Light Mode Badge Lead & Floating Badges */
+body[data-theme="light"] .floating-badge {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(121, 46, 255, 0.25) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 0 20px rgba(121, 46, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+}
+
+body[data-theme="light"] .badge-label {
+  color: #64748B !important;
+}
+
+body[data-theme="light"] .badge-value {
+  color: #0F172A !important;
+}
+
+body[data-theme="light"] .badge-lead {
+  border-color: rgba(121, 46, 255, 0.35) !important;
+}
+
+body[data-theme="light"] .badge-lead i {
+  color: #792EFF !important;
+}
+
+/* Light Mode Portrait Overlays */
+body[data-theme="light"] .avatar-scanline {
+  opacity: 0.03;
+}
+
+body[data-theme="light"] .avatar-overlay-gradient {
+  background: linear-gradient(180deg, transparent 65%, rgba(255, 255, 255, 0.85) 100%);
+}
+
+/* Crisp Light Mode Card Standout */
+body[data-theme="light"] .academic-card,
+body[data-theme="light"] .metric-card,
+body[data-theme="light"] .timeline-card,
+body[data-theme="light"] .award-card,
+body[data-theme="light"] .skill-category,
+body[data-theme="light"] .contact-card,
+body[data-theme="light"] .contact-form-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 12px 24px -4px rgba(0, 0, 0, 0.06) !important;
+}
+
+body[data-theme="light"] .academic-card:hover,
+body[data-theme="light"] .award-card:hover,
+body[data-theme="light"] .metric-card:hover {
+  border-color: #792EFF !important;
+  box-shadow: 0 8px 16px -2px rgba(121, 46, 255, 0.12), 0 16px 32px -4px rgba(0, 0, 0, 0.08) !important;
+}
+
+body[data-theme="light"] .sem-box {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+body[data-theme="light"] .sem-box.highlight-sem {
+  background: #FAF5FF !important;
+  border: 1.5px solid #9333EA !important;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.12) !important;
+}
+
+/* Awards Picture Media Layout */
+.award-card {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 1.25rem !important;
+  gap: 1rem !important;
+  border-radius: var(--radius-sm);
+}
+
+.award-media {
+  width: 100%;
+  height: 140px;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+}
+
+.award-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.award-card:hover .award-media img {
+  transform: scale(1.05);
+}
+
+.award-media-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(121, 46, 255, 0.12), rgba(223, 255, 0, 0.05));
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+}
+
+.award-media-placeholder i {
+  font-size: 1.8rem;
+  color: var(--accent-signature);
+}
+
+body[data-theme="light"] .award-media {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+}
+
+body[data-theme="light"] .award-media-placeholder {
+  background: linear-gradient(135deg, rgba(121, 46, 255, 0.08), rgba(223, 255, 0, 0.1));
+  color: #475569;
+}
+
+body[data-theme="light"] .award-media-placeholder i {
+  color: #792EFF;
+}
+
+.award-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.award-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+
+/* ==========================================================================
+   PORTRAIT AVATAR: EXACT DESIGN MATCHING IMAGE 1 (WHITE BRACKETS, ROUNDED IMAGE)
+   ========================================================================== */
+
+.avatar-card-wrapper {
+  position: relative;
+  width: 330px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* White Motorsport Camera Viewfinder Brackets with clean 8px offset */
+.racing-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #DFFF00 !important; /* Fluorescent Yellow */
+  border-style: solid;
+  pointer-events: none;
+  z-index: 10;
+  transition: all var(--transition-normal);
+}
+
+.racing-corner.top-left {
+  top: -8px !important;
+  left: -8px !important;
+  border-width: 2px 0 0 2px !important;
+}
+
+.racing-corner.top-right {
+  top: -8px !important;
+  right: -8px !important;
+  border-width: 2px 2px 0 0 !important;
+}
+
+.racing-corner.bottom-left {
+  bottom: -8px !important;
+  left: -8px !important;
+  border-width: 0 0 2px 2px !important;
+}
+
+.racing-corner.bottom-right {
+  bottom: -8px !important;
+  right: -8px !important;
+  border-width: 0 2px 2px 0 !important;
+}
+
+body[data-theme="light"] .racing-corner {
+  border-color: #792EFF !important; /* Clean purple brackets in light mode */
+}
+
+/* Rounded Avatar Frame (14px border radius as in Image 1) */
+.avatar-frame {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--bg-surface);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px var(--accent-primary-glow);
+  transition: transform var(--transition-smooth), border-color var(--transition-normal);
+}
+
+body[data-theme="light"] .avatar-frame {
+  border-radius: 14px !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 14px !important;
+}
+
+/* Badge Lead: Positioned inside lower portrait per Image 1 */
+.badge-lead {
+  position: absolute;
+  bottom: 14px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  right: auto !important;
+  width: calc(100% - 32px) !important;
+  max-width: 290px !important;
+  background: rgba(13, 14, 22, 0.92) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(121, 46, 255, 0.45) !important;
+  border-radius: 8px !important;
+  padding: 0.65rem 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75) !important;
+  z-index: 12 !important;
+}
+
+body[data-theme="light"] .badge-lead {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(121, 46, 255, 0.3) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
 }

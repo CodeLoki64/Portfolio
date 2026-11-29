@@ -1,0 +1,41 @@
+# Farhan Anwar Wali — Comprehensive Systems Engineer & AI Profile
+URL: https://github.com/CodeLoki64/Portfolio
+
+## Personal Information
+- Full Name: Farhan Anwar Wali
+- Handle: CodeLoki64
+- Email: codeloki64@gmail.com
+- Degree: Bachelor of Technology (B.Tech) in Computer Science and Engineering
+- Institution: Techno International Newtown (formerly TIIT, Kolkata)
+- Batch: 2024 – 2028
+- Cumulative GPA: 8.81
+  - Semester 01: 9.23
+  - Semester 02: 9.41 (Peak Semester)
+  - Semester 03: 8.50
+  - Semester 04: 8.24
+
+## Technical Arsenal
+### Languages & Frameworks
+- Languages: Java (DSA Core), Python (Backend/AI), C/C++, Modern JavaScript (ES6+), SQL, HTML5/CSS3
+- Backend: FastAPI, ASGI, Uvicorn, REST, AsyncIO, WebSockets
+- AI & Perception: Computer Vision, OpenCV, Agentic Workflows, PyTorch
+- Hardware & Robotics: Microcontrollers (ESP32, Arduino), PID control loops, Motor Drivers, Sensor Fusion
+- Tools: Git, GitHub, Linux, Bash, Vercel, VS Code
+
+## Leadership & Roles
+- Team Lead — Neurasync (Agentic AI & Neural Systems)
+- Hardware Team Lead — 404 Bots Not Found (Competitive Robotics)
+- Member — Logicless Peeps (CTF Security Team)
+
+## Competitive Honors Record (11 Podiums)
+1. Code Crafter 2026 (IMI Kolkata) — 1st Place Champion (₹20,000 Cash Prize, DSA championship)
+2. Cook Your Code — Prabuddha 2025 — 1st Place Champion (Competitive programming cup)
+3. iLeads Managedia '26 — 1st Place Champion (Timed team algorithmic contest)
+4. Control Craft — Jadavpur University — 2nd Place Runner Up (Robotic arm obstacle course)
+5. Balance Your Bot — Srijan '25 — 2nd Place Runner Up (Inverted pendulum PID stabilization)
+6. Cipher Climb CTF — 2nd Place Runner Up (JavaScript deobfuscation & API security)
+7. Cook Your Code — Prabuddha 2026 — 2nd Place Runner Up (DSA podium repeat)
+8. Logic Versa 2025 — 3rd Place Podium (Mathematical reasoning & logic)
+9. Tech Twister 2026 — 2nd Place Runner Up (OS & Computer Systems trivia)
+10. Tech Twister 2025 — 2nd Place Runner Up (Freshman tech quiz)
+11. Minerva 2025 Tech Quiz — 2nd Place Runner Up (State-level collegiate quiz)

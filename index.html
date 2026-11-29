@@ -19,7 +19,16 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- High-Priority CDN Preload for Sub-Second LCP -->
+  <link rel="preload" as="image" href="assets/asset1.webp" type="image/webp" fetchpriority="high">
+  
+  <!-- Font Awesome Icons (Async Preload for Fast First Paint) -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
+  
+  <!-- AI Agent & Search Discovery -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
   
   <link rel="stylesheet" href="style.css">
 </head>
@@ -34,17 +43,12 @@
   <!-- Navigation Bar -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#hero" class="brand-logo">
-        <span class="logo-bracket">[</span>
-        <span class="logo-text">FAW</span>
-        <span class="logo-dot">.</span>
-        <span class="logo-sub">LABS</span>
-        <span class="logo-bracket">]</span>
-      </a>
+      <!-- Brand Logo Slot (Empty placeholder) -->
+      <div class="brand-slot" aria-hidden="true"></div>
 
       <!-- Desktop Nav Links -->
       <nav class="nav-menu" id="nav-menu">
-        <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a>
+        <a href="#about" class="nav-link">\<i class="fa-solid fa-user-astronaut"></i> About</a>
         <a href="#academics" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Academics</a>
         <a href="#skills" class="nav-link"><i class="fa-solid fa-microchip"></i> Skills</a>
         <a href="#projects" class="nav-link"><i class="fa-solid fa-code-fork"></i> Projects</a>
@@ -149,25 +153,22 @@
             <div class="racing-corner bottom-right"></div>
 
             <div class="avatar-frame">
-              <img src="assets/asset1.png" alt="Farhan Anwar Wali portrait" class="avatar-image">
+              <picture>
+                <source srcset="assets/asset1.webp" type="image/webp">
+                <img src="assets/asset1.webp" alt="Farhan Anwar Wali portrait" width="330" height="430" loading="eager" fetchpriority="high" decoding="async" class="avatar-image" onerror="if(this.src.indexOf('.png')===-1){this.src='assets/asset1.png';}">
+              </picture>
               <div class="avatar-scanline"></div>
               <div class="avatar-overlay-gradient"></div>
             </div>
 
             <!-- Floating Badges -->
-            <div class="floating-badge badge-gpa">
-              <i class="fa-solid fa-chart-line"></i>
-              <div>
-                <span class="badge-label">CURRENT GPA</span>
-                <span class="badge-value">8.81 / 10.0</span>
-              </div>
-            </div>
+            
 
             <div class="floating-badge badge-lead">
               <i class="fa-solid fa-shield-halved"></i>
               <div>
                 <span class="badge-label">TEAM LEAD</span>
-                <span class="badge-value">Neurasync &amp; 404 Bots</span>
+                <span class="badge-value">Neurasync &amp; 404 Bots Not Found</span>
               </div>
             </div>
           </div>
@@ -345,7 +346,6 @@
                 <span class="sem-status"><i class="fa-solid fa-check"></i> Second Year</span>
               </div>
             </div>
-            <p class="academics-footnote"><i class="fa-solid fa-circle-info"></i> Note: Semester scores verified from college transcripts. Current cumulative GPA: <strong>8.81 / 10.0</strong>.</p>
           </div>
         </div>
       </div>
@@ -610,197 +610,318 @@
         </div>
 
         <div class="awards-grid" id="awards-grid">
-          <!-- 1. Code Crafter 2026 (1st Place) -->
+          <!-- Code Crafter 2026 -->
           <div class="award-card gold-medal-card" data-category="coding">
-            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-1.webp" alt="Code Crafter 2026 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-trophy"></i>
+                <span>1st Place Trophy • IMI Kolkata</span>
               </div>
-              <h3 class="award-title">Code Crafter 2026</h3>
-              <p class="award-org">IMI Kolkata</p>
-              <p class="award-desc">High-level DSA coding championship. Finished 1st place and awarded a <strong>₹20,000 Cash Prize</strong>.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Code Crafter 2026</h3>
+                <p class="award-org">IMI Kolkata</p>
+                <p class="award-desc">High-level DSA coding championship. Finished 1st place and awarded a <strong>₹20,000 Cash Prize</strong>.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge"><i class="fa-solid fa-indian-rupee-sign"></i> ₹20,000 Won</span>
-                <span class="tag-badge">DSA &amp; Logic</span>
+                <span class="tag-badge">DSA & Logic</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Prabuddha 2025: Cook Your Code (1st Place) -->
+          <!-- Cook Your Code — Prabuddha 2025 -->
           <div class="award-card gold-medal-card" data-category="coding">
-            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
-                <span class="award-year">2024–2025</span>
+            <div class="award-media">
+              <img src="assets/awards/award-2.webp" alt="Cook Your Code — Prabuddha 2025 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-trophy"></i>
+                <span>1st Place Champion • DSA Speed</span>
               </div>
-              <h3 class="award-title">Cook Your Code — Prabuddha 2025</h3>
-              <p class="award-org">Annual College Tech Fest</p>
-              <p class="award-desc">Premier competitive programming contest testing speed, edge case handling, and optimal time complexities in DSA.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                  <span class="award-year">2024–2025</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Cook Your Code — Prabuddha 2025</h3>
+                <p class="award-org">Annual College Tech Fest</p>
+                <p class="award-desc">Premier competitive programming contest testing speed, edge case handling, and optimal time complexities in DSA.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Competitive Coding</span>
                 <span class="tag-badge">DSA Champion</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 3. iLeads Managedia '26 (1st Place) -->
+          <!-- iLeads Managedia '26 -->
           <div class="award-card gold-medal-card" data-category="coding">
-            <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
-                <span class="award-year">2026–2027</span>
+            <div class="award-media">
+              <img src="assets/awards/award-3.webp" alt="iLeads Managedia '26 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Team Champions • Algorithmic Design</span>
               </div>
-              <h3 class="award-title">iLeads Managedia '26</h3>
-              <p class="award-org">Inter-College Tech Contest</p>
-              <p class="award-desc">Secured first place in timed programming challenge alongside teammate <strong>Asifur Rahman</strong>.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank gold-rank">1ST PLACE CHAMPION</span>
+                  <span class="award-year">2026–2027</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">iLeads Managedia '26</h3>
+                <p class="award-org">Inter-College Tech Contest</p>
+                <p class="award-desc">Secured first place in timed programming challenge alongside teammate <strong>Asifur Rahman</strong>.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Team Programming</span>
                 <span class="tag-badge">Algorithm Design</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 4. Control Craft, Jadavpur University (2nd Place) -->
+          <!-- Control Craft — Jadavpur University -->
           <div class="award-card silver-medal-card" data-category="robotics">
-            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-4.webp" alt="Control Craft — Jadavpur University podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-medal"></i>
+                <span>Robotic Arm Navigation • Jadavpur Univ</span>
               </div>
-              <h3 class="award-title">Control Craft — Jadavpur University</h3>
-              <p class="award-org">Jadavpur University Tech Fest</p>
-              <p class="award-desc">Built and programmed a robot with a functional robotic arm navigating a dynamic road obstacle course. <strong>Led team "404 Bots Not Found"</strong>.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Control Craft — Jadavpur University</h3>
+                <p class="award-org">Jadavpur University Tech Fest</p>
+                <p class="award-desc">Built and programmed a robot with a functional robotic arm navigating a dynamic road obstacle course. <strong>Led team "404 Bots Not Found"</strong>.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Team Lead</span>
                 <span class="tag-badge">Robotics Arm</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 5. Srijan '25, Jadavpur University (2nd Place) -->
+          <!-- Balance Your Bot — Srijan '25 -->
           <div class="award-card silver-medal-card" data-category="robotics">
-            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2024–2025</span>
+            <div class="award-media">
+              <img src="assets/awards/award-5.webp" alt="Balance Your Bot — Srijan '25 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-medal"></i>
+                <span>PID Self-Balancing Bot • Srijan</span>
               </div>
-              <h3 class="award-title">Balance Your Bot — Srijan '25</h3>
-              <p class="award-org">Jadavpur University</p>
-              <p class="award-desc">Engineered an inverted-pendulum self-balancing robot with active PID stabilization loops with team <strong>404 Bots Not Found</strong>.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2024–2025</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Balance Your Bot — Srijan '25</h3>
+                <p class="award-org">Jadavpur University</p>
+                <p class="award-desc">Engineered an inverted-pendulum self-balancing robot with active PID stabilization loops with team <strong>404 Bots Not Found</strong>.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">PID Stabilization</span>
                 <span class="tag-badge">Hardware Team</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 6. Cipher Climb CTF (2nd Place) -->
+          <!-- Cipher Climb: Cybersecurity CTF -->
           <div class="award-card silver-medal-card" data-category="security">
-            <div class="medal-icon"><i class="fa-solid fa-shield-cat"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-6.webp" alt="Cipher Climb: Cybersecurity CTF podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-shield-cat"></i>
+                <span>Capture The Flag • Team Logicless Peeps</span>
               </div>
-              <h3 class="award-title">Cipher Climb: Cybersecurity CTF</h3>
-              <p class="award-org">Inter-College CTF Competition</p>
-              <p class="award-desc">Capture The Flag challenge. Deconstructed obfuscated JavaScript and inspected backend API endpoints to recover hidden flags with team <strong>Logicless Peeps</strong>.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Cipher Climb: Cybersecurity CTF</h3>
+                <p class="award-org">Inter-College CTF Competition</p>
+                <p class="award-desc">Capture The Flag challenge. Deconstructed obfuscated JavaScript and inspected backend API endpoints to recover hidden flags with team <strong>Logicless Peeps</strong>.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Web Security</span>
                 <span class="tag-badge">Reverse Engineering</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 7. Prabuddha 2026: Cook Your Code (2nd Place) -->
+          <!-- Cook Your Code — Prabuddha 2026 -->
           <div class="award-card silver-medal-card" data-category="coding">
-            <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-7.webp" alt="Cook Your Code — Prabuddha 2026 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-medal"></i>
+                <span>Back-to-Back Podium • DSA Cup</span>
               </div>
-              <h3 class="award-title">Cook Your Code — Prabuddha 2026</h3>
-              <p class="award-org">Annual College Tech Fest</p>
-              <p class="award-desc">Maintained back-to-back podium performance in the institute's flagship DSA competitive programming cup.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-medal"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Cook Your Code — Prabuddha 2026</h3>
+                <p class="award-org">Annual College Tech Fest</p>
+                <p class="award-desc">Maintained back-to-back podium performance in the institute's flagship DSA competitive programming cup.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">DSA</span>
                 <span class="tag-badge">Podium Repeat</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 8. Logic Versa 2025 (3rd Place) -->
+          <!-- Logic Versa 2025 -->
           <div class="award-card bronze-medal-card" data-category="coding">
-            <div class="medal-icon"><i class="fa-solid fa-award"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank bronze-rank">3RD PLACE PODIUM</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-8.webp" alt="Logic Versa 2025 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-award"></i>
+                <span>Mathematical Reasoning & Logic</span>
               </div>
-              <h3 class="award-title">Logic Versa 2025</h3>
-              <p class="award-org">Logic &amp; Problem Solving Contest</p>
-              <p class="award-desc">Intensive algorithmic reasoning and mathematical logic building contest under tight time constraints.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-award"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank bronze-rank">3RD PLACE PODIUM</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Logic Versa 2025</h3>
+                <p class="award-org">Logic & Problem Solving Contest</p>
+                <p class="award-desc">Intensive algorithmic reasoning and mathematical logic building contest under tight time constraints.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Logic</span>
                 <span class="tag-badge">Algorithms</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 9. Prabuddha 2026: Tech Twister (2nd Place) -->
+          <!-- Tech Twister — Prabuddha 2026 -->
           <div class="award-card silver-medal-card" data-category="security">
-            <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-9.webp" alt="Tech Twister — Prabuddha 2026 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>OS & Systems Buzzer Battle</span>
               </div>
-              <h3 class="award-title">Tech Twister — Prabuddha 2026</h3>
-              <p class="award-org">Technical Trivia &amp; CS Fundamentals</p>
-              <p class="award-desc">Rapid buzzer quiz covering OS, computer networks, architecture, and technology trivia.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Tech Twister — Prabuddha 2026</h3>
+                <p class="award-org">Technical Trivia & CS Fundamentals</p>
+                <p class="award-desc">Rapid buzzer quiz covering OS, computer networks, architecture, and technology trivia.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">CS Fundamentals</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 10. Prabuddha 2025: Tech Twister (2nd Place) -->
+          <!-- Tech Twister — Prabuddha 2025 -->
           <div class="award-card silver-medal-card" data-category="security">
-            <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2024–2025</span>
+            <div class="award-media">
+              <img src="assets/awards/award-10.webp" alt="Tech Twister — Prabuddha 2025 podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Freshman Systems Quiz Podium</span>
               </div>
-              <h3 class="award-title">Tech Twister — Prabuddha 2025</h3>
-              <p class="award-org">Technical Trivia &amp; Systems Quiz</p>
-              <p class="award-desc">Freshman-year podium showing breadth of computer science knowledge.</p>
-              <div class="award-tag-row">
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2024–2025</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Tech Twister — Prabuddha 2025</h3>
+                <p class="award-org">Technical Trivia & Systems Quiz</p>
+                <p class="award-desc">Freshman-year podium showing breadth of computer science knowledge.</p>
+                <div class="award-tag-row">
                 <span class="tag-badge">Tech Trivia</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- 11. Minerva 2025: Quiz (2nd Place) -->
+          <!-- Minerva 2025 Tech Quiz -->
           <div class="award-card silver-medal-card" data-category="security">
-            <div class="medal-icon"><i class="fa-solid fa-brain"></i></div>
-            <div class="award-content">
-              <div class="award-meta">
-                <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
-                <span class="award-year">2025–2026</span>
+            <div class="award-media">
+              <img src="assets/awards/award-11.webp" alt="Minerva 2025 Tech Quiz podium" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="award-media-placeholder">
+                <i class="fa-solid fa-brain"></i>
+                <span>Inter-College State Level Finals</span>
               </div>
-              <h3 class="award-title">Minerva 2025 Tech Quiz</h3>
-              <p class="award-org">Minerva Fest</p>
-              <p class="award-desc">Multi-round intellectual tech quiz competing against colleges across the state.</p>
-              <div class="award-tag-row">
-                <span class="tag-badge">General &amp; Tech Quiz</span>
+            </div>
+            <div class="award-body">
+              <div class="award-header-row">
+                <div class="medal-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="award-meta">
+                  <span class="award-rank silver-rank">2ND PLACE RUNNER UP</span>
+                  <span class="award-year">2025–2026</span>
+                </div>
+              </div>
+              <div class="award-content">
+                <h3 class="award-title">Minerva 2025 Tech Quiz</h3>
+                <p class="award-org">Minerva Fest</p>
+                <p class="award-desc">Multi-round intellectual tech quiz competing against colleges across the state.</p>
+                <div class="award-tag-row">
+                <span class="tag-badge">General & Tech Quiz</span>
+                </div>
               </div>
             </div>
           </div>
@@ -912,7 +1033,7 @@
     </div>
   </footer>
 
-  <script src="silk-shader.js"></script>
-  <script src="script.js"></script>
+  <script src="silk-shader.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

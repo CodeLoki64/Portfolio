@@ -1,0 +1,33 @@
+# Farhan Anwar Wali — Portfolio & Technical Profile
+
+> B.Tech Computer Science & Engineering student at Techno International Newtown, Kolkata (Batch 2024–2028). Systems engineer, DSA specialist in Java, FastAPI backend developer, and robotics innovator accelerating toward Agentic AI & Image Recognition systems.
+
+- **Cumulative GPA**: 8.81 / 10.0 (Peak: 9.41)
+- **Competitive Podiums**: 10+ podium finishes in DSA, Hackathons, Autonomous Robotics, and Cybersecurity CTFs
+- **GitHub**: https://github.com/CodeLoki64
+- **LeetCode**: https://leetcode.com/u/FarhanAnwar/ (~100+ solved)
+- **LinkedIn**: https://www.linkedin.com/in/farhan-anwar-916593358/
+- **Contact**: codeloki64@gmail.com
+
+## Core Focus Areas
+- **Algorithms & Systems**: Java DSA, Time/Space Complexity Optimization, Dynamic Programming, Graph Traversal
+- **Backend & APIs**: FastAPI, Python, RESTful Microservices, Pydantic, WebSockets, Redis
+- **AI & Robotics**: Autonomous PID line/balance bots, robotic arm kinematics, Agentic AI, image recognition pipelines
+
+## Major Projects
+1. **Neurasync**: Team Lead for intelligent neural synchronization & distributed edge perception.
+2. **404 Bots Not Found**: Autonomous robotics hardware & control systems; 1st & 2nd place finishes at Jadavpur University Tech Fests.
+3. **Sentinel**: Vision-based recognition and autonomous security stream processing.
+
+## Key Honors
+- **1st Place Champion** — Code Crafter 2026 (IMI Kolkata) | ₹20,000 Cash Prize
+- **1st Place Champion** — Cook Your Code (Prabuddha 2025)
+- **1st Place Champion** — iLeads Managedia '26 (Timed Team Programming)
+- **2nd Place Runner Up** — Control Craft Robotics (Jadavpur University)
+- **2nd Place Runner Up** — Balance Your Bot Inverted Pendulum (Srijan '25, Jadavpur University)
+- **2nd Place Runner Up** — Cipher Climb Cybersecurity CTF
+
+## Documentation Files
+- Full Details: [/llms-full.txt](/llms-full.txt)
+- Agent Protocol: [/agents.txt](/agents.txt)
+- Sitemap: [/sitemap.xml](/sitemap.xml)

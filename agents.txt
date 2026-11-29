@@ -1,0 +1,13 @@
+# Agent Access Policy for farhan-anwar-wali.portfolio
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
+Disallow: /private/
+
+# Capabilities & Endpoints
+Contact-Email: codeloki64@gmail.com
+Preferred-Format: text/markdown
+LLM-Context: /llms.txt
+Rate-Limit: 10-requests-per-minute
