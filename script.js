@@ -234,15 +234,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!canvas) {
       canvas = document.createElement('canvas');
       canvas.id = 'ascii-wake-canvas';
-      canvas.style.position = 'fixed';
-      canvas.style.top = '0';
-      canvas.style.left = '0';
-      canvas.style.width = '100vw';
-      canvas.style.height = '100vh';
-      canvas.style.pointerEvents = 'none';
-      canvas.style.zIndex = '15';
       document.body.appendChild(canvas);
     }
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '99';
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -351,16 +351,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Active zones: Hero section and all interactive cards
-    const targetSelector = '#hero, .hero-section, .hero-content, .hero-visual, .metric-card, .academic-card, .sem-box, .flip-card, .flip-card-inner, .project-card, .award-card, .timeline-card, .skill-category, .contact-card, .contact-form-card, .avatar-card-wrapper';
+    const targetSelector = '#hero, .hero-section, .hero-container, .hero-content, .hero-visual, .metric-card, .academic-card, .sem-box, .flip-card, .flip-card-inner, .project-card, .award-card, .timeline-card, .skill-category, .contact-card, .contact-form-card, .avatar-card-wrapper, .avatar-frame, .about-story';
 
-    const isTargetZone = (el) => {
-      if (!el || !(el instanceof Element)) return false;
-      return !!el.closest(targetSelector);
+    const isTargetZone = (x, y, target) => {
+      if (target && target instanceof Element && target.closest(targetSelector)) {
+        return true;
+      }
+      const el = document.elementFromPoint(x, y);
+      return !!(el && el.closest(targetSelector));
     };
 
     const handlePointerMove = (clientX, clientY, target) => {
-      if (!isTargetZone(target)) {
+      if (!isTargetZone(clientX, clientY, target)) {
         pointer.has = false;
         return;
       }
@@ -374,11 +376,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const dy = y - pointer.y;
         const dist = Math.hypot(dx, dy);
         const dt = Math.max(1, now - pointer.t);
-        const speed = dist / dt; // px/ms
+        const speed = dist / dt;
 
-        // Vibrant velocity-responsive comet wake
-        const radiusCells = Math.max(1.4, Math.min(3.6, 3.0 / (1 + speed * 1.2)));
-        const decayRate = Math.max(0.6, Math.min(2.8, 0.9 + speed * 1.8));
+        const radiusCells = Math.max(1.5, Math.min(3.8, 3.2 / (1 + speed * 1.2)));
+        const decayRate = Math.max(0.6, Math.min(2.5, 0.9 + speed * 1.8));
 
         const steps = Math.max(1, Math.ceil(dist / (cellSize * 0.4)));
         for (let s = 1; s <= steps; s++) {
@@ -386,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
           stamp(pointer.x + dx * t, pointer.y + dy * t, radiusCells, decayRate);
         }
       } else {
-        stamp(x, y, 2.0, 1.2);
+        stamp(x, y, 2.2, 1.2);
       }
 
       pointer.x = x;
@@ -433,9 +434,9 @@ document.addEventListener('DOMContentLoaded', () => {
       fg = getThemeColor();
     });
     themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+    console.log('⚡ ASCII Wake Trail ready (Fluorescent Yellow on Dark / Violet on Light)');
   }
 
-  // Initialize immediately or on ready
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
     initAsciiWakeTrail();
   } else {
