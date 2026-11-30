@@ -2401,3 +2401,15 @@ body[data-theme="light"] .badge-lead {
   border: 1px solid rgba(121, 46, 255, 0.3) !important;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
 }
+
+
+/* ASCII Wake Canvas */
+#ascii-wake-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 15;
+}

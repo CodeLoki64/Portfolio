@@ -221,3 +221,224 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+/* ==========================================================================
+   ASCII CHARACTER-WAKE CURSOR TRAIL (HERO SECTION & CARDS ONLY)
+   - Dark Mode: Fluorescent Yellow (#DFFF00)
+   - Light Mode: Electric Violet (#7C3AED)
+   ========================================================================== */
+(function() {
+  function initAsciiWakeTrail() {
+    let canvas = document.getElementById('ascii-wake-canvas');
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'ascii-wake-canvas';
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.width = '100vw';
+      canvas.style.height = '100vh';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '15';
+      document.body.appendChild(canvas);
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const RAMP = " .:-=+*#%@";
+    const cellSize = 13;
+
+    const getThemeColor = () => {
+      const isLight = document.body.getAttribute('data-theme') === 'light';
+      return isLight ? '#7C3AED' : '#DFFF00';
+    };
+
+    let fg = getThemeColor();
+    const monoFont = "'JetBrains Mono', ui-monospace, monospace";
+
+    let dpr = 1;
+    let cols = 0;
+    let rows = 0;
+    let heat = new Float32Array(0);
+    let rate = new Float32Array(0);
+    let ambient = new Float32Array(0);
+    let raf = 0;
+    let last = 0;
+    const pointer = { x: -1, y: -1, t: 0, has: false };
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = (cellSize * 0.9) + 'px ' + monoFont;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      cols = Math.max(1, Math.ceil(width / cellSize));
+      rows = Math.max(1, Math.ceil(height / cellSize));
+      const n = cols * rows;
+      heat = new Float32Array(n);
+      rate = new Float32Array(n).fill(1.2);
+      ambient = new Float32Array(n);
+
+      const rand = mulberry32(0xa53f9c1 ^ (cols * 71 + rows));
+      for (let i = 0; i < n; i++) {
+        if (rand() < 0.025) ambient[i] = 0.08 + rand() * 0.12;
+      }
+    };
+
+    const draw = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = fg;
+      ctx.shadowColor = fg;
+      ctx.shadowBlur = 6;
+
+      for (let gy = 0; gy < rows; gy++) {
+        for (let gx = 0; gx < cols; gx++) {
+          const idx = gy * cols + gx;
+          const lum = Math.max(ambient[idx], heat[idx]);
+          if (lum <= 0.03) continue;
+
+          const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(lum * (RAMP.length - 1)))];
+          if (ch === ' ') continue;
+
+          ctx.globalAlpha = Math.min(1, 0.22 + lum * 0.78);
+          ctx.fillText(ch, gx * cellSize + cellSize / 2, gy * cellSize + cellSize / 2);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    };
+
+    const stamp = (px, py, radiusCells, decayRate) => {
+      const cx = px / cellSize;
+      const cy = py / cellSize;
+      const r = Math.max(1.2, radiusCells);
+      const minGx = Math.max(0, Math.floor(cx - r));
+      const maxGx = Math.min(cols - 1, Math.ceil(cx + r));
+      const minGy = Math.max(0, Math.floor(cy - r));
+      const maxGy = Math.min(rows - 1, Math.ceil(cy + r));
+
+      for (let gy = minGy; gy <= maxGy; gy++) {
+        for (let gx = minGx; gx <= maxGx; gx++) {
+          const d = Math.hypot(gx + 0.5 - cx, gy + 0.5 - cy);
+          if (d > r) continue;
+          const falloff = 1 - (d / r) * 0.8;
+          const idx = gy * cols + gx;
+          if (falloff > heat[idx]) {
+            heat[idx] = falloff;
+            rate[idx] = decayRate;
+          }
+        }
+      }
+    };
+
+    // Active zones: Hero section and all interactive cards
+    const targetSelector = '#hero, .hero-section, .hero-content, .hero-visual, .metric-card, .academic-card, .sem-box, .flip-card, .flip-card-inner, .project-card, .award-card, .timeline-card, .skill-category, .contact-card, .contact-form-card, .avatar-card-wrapper';
+
+    const isTargetZone = (el) => {
+      if (!el || !(el instanceof Element)) return false;
+      return !!el.closest(targetSelector);
+    };
+
+    const handlePointerMove = (clientX, clientY, target) => {
+      if (!isTargetZone(target)) {
+        pointer.has = false;
+        return;
+      }
+
+      const x = clientX;
+      const y = clientY;
+      const now = performance.now();
+
+      if (pointer.has) {
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        const dt = Math.max(1, now - pointer.t);
+        const speed = dist / dt; // px/ms
+
+        // Vibrant velocity-responsive comet wake
+        const radiusCells = Math.max(1.4, Math.min(3.6, 3.0 / (1 + speed * 1.2)));
+        const decayRate = Math.max(0.6, Math.min(2.8, 0.9 + speed * 1.8));
+
+        const steps = Math.max(1, Math.ceil(dist / (cellSize * 0.4)));
+        for (let s = 1; s <= steps; s++) {
+          const t = s / steps;
+          stamp(pointer.x + dx * t, pointer.y + dy * t, radiusCells, decayRate);
+        }
+      } else {
+        stamp(x, y, 2.0, 1.2);
+      }
+
+      pointer.x = x;
+      pointer.y = y;
+      pointer.t = now;
+      pointer.has = true;
+    };
+
+    const onPointer = (e) => handlePointerMove(e.clientX, e.clientY, e.target);
+    const onLeave = () => { pointer.has = false; };
+
+    const loop = (now) => {
+      const dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
+      last = now;
+
+      for (let i = 0; i < heat.length; i++) {
+        if (heat[i] > 0) {
+          heat[i] -= rate[i] * dt;
+          if (heat[i] < 0) heat[i] = 0;
+        }
+      }
+
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
+
+    resize();
+    window.addEventListener('pointermove', onPointer, { passive: true });
+    window.addEventListener('mousemove', onPointer, { passive: true });
+    window.addEventListener('pointerleave', onLeave, { passive: true });
+    window.addEventListener('mouseleave', onLeave, { passive: true });
+    raf = requestAnimationFrame(loop);
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeTimer = null;
+        resize();
+      }, 120);
+    });
+
+    const themeObserver = new MutationObserver(() => {
+      fg = getThemeColor();
+    });
+    themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  // Initialize immediately or on ready
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initAsciiWakeTrail();
+  } else {
+    document.addEventListener('DOMContentLoaded', initAsciiWakeTrail);
+  }
+})();
