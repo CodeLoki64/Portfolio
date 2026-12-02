@@ -30,9 +30,11 @@
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt">
   
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=2.3">
 </head>
 <body data-theme="dark">
+  <!-- Scroll Telemetry Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress"></div></div>
   <!-- Subtle Background Grid & Atmospheric Lighting -->
   <div class="bg-grid-overlay"></div>
   <div class="racing-stripes-background"></div>
@@ -68,6 +70,11 @@
         <!-- Palette Switcher Drawer Trigger -->
         <button id="theme-btn" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
           <i id="theme-icon" class="fa-solid fa-sun"></i>
+        </button>
+
+        <!-- Cursor Trail Toggle (Off by default) -->
+        <button id="trail-btn" class="icon-btn trail-toggle-btn" title="Enable Cursor Trail" aria-label="Toggle Cursor Trail" aria-pressed="false">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
         </button>
 
         <a href="#contact" class="btn btn-primary btn-sm">
@@ -222,16 +229,27 @@
 
         <div class="about-grid">
           <div class="about-story">
-            <h3 class="about-subheading">Curious Developer, Problem Solver, Team Catalyst</h3>
-            <p class="about-p">
-              I am an undergraduate Computer Science and Engineering student at <strong>Techno International Newtown</strong> (Batch 2024–2028). My work sits at the crossroads of robust backend engineering, disciplined algorithmic problem-solving in <strong>Java</strong>, and exploratory machine learning systems.
-            </p>
-            <p class="about-p">
-              Beyond individual coding, I thrive in high-stakes environments—whether that is spearheading backend pipelines and team coordination for <strong>Neurasync</strong> (border security ML orchestration), piloting robotic arm navigation with <strong>"404 Bots Not Found"</strong> at Jadavpur University, or cracking flags across hidden backend layers in cybersecurity CTFs.
-            </p>
-            <p class="about-p">
-              My current engineering trajectory is aimed at <strong>Agentic AI architectures</strong> and <strong>high-precision Image Recognition systems</strong>—building intelligent agents that don't just predict, but act autonomously in real-world contexts.
-            </p>
+            <div class="about-terminal" id="about-terminal">
+              <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span class="t-dot dot-red"></span>
+                  <span class="t-dot dot-yellow"></span>
+                  <span class="t-dot dot-green"></span>
+                </div>
+                <div class="terminal-title">farhan@faw-labs: ~/profile_brief.sh</div>
+                <button id="replay-terminal-btn" class="terminal-replay-btn" title="Replay Terminal Typing" aria-label="Replay Terminal Typing">
+                  <i class="fa-solid fa-rotate-right"></i>
+                </button>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-cmd-line">
+                  <span class="t-prompt">farhan@faw-labs:~$</span>
+                  <span class="t-cmd">./about_me --stream</span>
+                </div>
+                <div class="terminal-output" id="about-terminal-output" aria-live="polite"></div>
+                <span class="terminal-block-cursor" id="about-terminal-cursor" aria-hidden="true">&#9608;</span>
+              </div>
+            </div>
 
             <div class="philosophy-tags">
               <span class="p-tag"><i class="fa-solid fa-bolt"></i> Vibe Coding &amp; Rapid Prototyping</span>
@@ -1035,6 +1053,6 @@
   </footer>
 
   <script src="silk-shader.js?v=2.2" defer></script>
-  <script src="script.js?v=2.2" defer></script>
+  <script src="script.js?v=2.3" defer></script>
 </body>
 </html>

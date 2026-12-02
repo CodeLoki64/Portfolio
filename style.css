@@ -2413,3 +2413,236 @@ body[data-theme="light"] .badge-lead {
   pointer-events: none;
   z-index: 99;
 }
+
+
+
+/* ==========================================================================
+   ABOUT TERMINAL, TRAIL TOGGLE & FASCINATING SCROLL SYSTEM
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+/* 1. Top Scroll Telemetry Progress Bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1001;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-signature) 100%);
+  box-shadow: 0 0 12px var(--accent-signature-glow);
+  transition: width 0.08s linear;
+}
+
+body[data-theme="light"] .scroll-progress-bar {
+  background: linear-gradient(90deg, #4C1D95 0%, #7C3AED 100%);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
+}
+
+/* 2. Trail Toggle Button States */
+.trail-toggle-btn {
+  position: relative;
+}
+
+.trail-toggle-btn.active {
+  color: var(--accent-signature) !important;
+  border-color: var(--accent-signature) !important;
+  background: rgba(223, 255, 0, 0.12) !important;
+  box-shadow: 0 0 14px var(--accent-signature-glow);
+}
+
+body[data-theme="light"] .trail-toggle-btn.active {
+  color: #7C3AED !important;
+  border-color: #7C3AED !important;
+  background: rgba(124, 58, 237, 0.12) !important;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.28);
+}
+
+/* 3. About Me Terminal Window */
+.about-terminal {
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid rgba(121, 46, 255, 0.35);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(121, 46, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin-bottom: 1.5rem;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.t-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background: #FF5F56; }
+.dot-yellow { background: #FFBD2E; }
+.dot-green { background: #27C93F; }
+
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+.terminal-replay-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.terminal-replay-btn:hover {
+  color: var(--accent-signature);
+  border-color: var(--accent-signature);
+  transform: rotate(90deg);
+}
+
+.terminal-body {
+  padding: 1.35rem 1.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: #E2E8F0;
+  min-height: 285px;
+}
+
+.terminal-cmd-line {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.t-prompt {
+  color: var(--accent-signature);
+  font-weight: 700;
+}
+
+.t-cmd {
+  color: #A78BFA;
+}
+
+.terminal-output {
+  display: inline;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-output .t-heading {
+  color: var(--accent-signature);
+  font-weight: 700;
+}
+
+.terminal-output .t-highlight {
+  color: #C4B5FD;
+  font-weight: 600;
+}
+
+.terminal-block-cursor {
+  display: inline-block;
+  color: var(--accent-signature);
+  margin-left: 3px;
+  animation: blink 0.9s steps(2, start) infinite;
+}
+
+/* Light mode Terminal Window */
+body[data-theme="light"] .about-terminal {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+body[data-theme="light"] .terminal-header {
+  background: #F1F5F9;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+body[data-theme="light"] .terminal-title {
+  color: #475569;
+}
+
+body[data-theme="light"] .terminal-replay-btn {
+  border-color: #CBD5E1;
+  color: #475569;
+}
+
+body[data-theme="light"] .terminal-replay-btn:hover {
+  color: #7C3AED;
+  border-color: #7C3AED;
+}
+
+body[data-theme="light"] .terminal-body {
+  color: #1E293B;
+}
+
+body[data-theme="light"] .t-prompt,
+body[data-theme="light"] .terminal-output .t-heading,
+body[data-theme="light"] .terminal-block-cursor {
+  color: #7C3AED;
+}
+
+body[data-theme="light"] .t-cmd,
+body[data-theme="light"] .terminal-output .t-highlight {
+  color: #4C1D95;
+}
+
+/* 4. Fascinating Scroll Reveal Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(30px) scale(0.975);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

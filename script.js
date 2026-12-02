@@ -224,11 +224,204 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   ASCII CHARACTER-WAKE CURSOR TRAIL (HERO SECTION & CARDS ONLY)
+   11. ABOUT ME AUTO-TYPING TERMINAL (STARTS ON PAGE LOAD)
+   ========================================================================== */
+(function () {
+  function initAboutTerminal() {
+    const outputEl = document.getElementById('about-terminal-output');
+    const replayBtn = document.getElementById('replay-terminal-btn');
+    if (!outputEl) return;
+
+    const segments = [
+      { text: '> Curious Developer, Problem Solver, Team Catalyst\n\n', cls: 't-heading' },
+      { text: 'I am an undergraduate CSE student at ' },
+      { text: 'Techno International Newtown', cls: 't-highlight' },
+      { text: ' (Batch 2024-2028), working at the crossroads of robust backend engineering, disciplined ' },
+      { text: 'Java DSA', cls: 't-highlight' },
+      { text: ', and exploratory ML systems.\n\n' },
+      { text: 'In high-stakes environments, I spearhead backend pipelines for ' },
+      { text: 'Neurasync', cls: 't-highlight' },
+      { text: ' (border security ML), pilot robotic arms with ' },
+      { text: '"404 Bots Not Found"', cls: 't-highlight' },
+      { text: ' at Jadavpur University, and crack hidden layers in cybersecurity CTFs.\n\n' },
+      { text: 'Current trajectory: ' },
+      { text: 'Agentic AI architectures', cls: 't-highlight' },
+      { text: ' & ' },
+      { text: 'high-precision Image Recognition', cls: 't-highlight' },
+      { text: ' — building autonomous systems that act in real-world contexts.' }
+    ];
+
+    let typingTimer = null;
+
+    function runTyping() {
+      if (typingTimer) clearTimeout(typingTimer);
+      outputEl.innerHTML = '';
+
+      let segIdx = 0;
+      let charIdx = 0;
+      let currentSpan = null;
+
+      function step() {
+        if (segIdx >= segments.length) return;
+
+        const seg = segments[segIdx];
+        if (charIdx === 0) {
+          if (seg.cls) {
+            currentSpan = document.createElement('span');
+            currentSpan.className = seg.cls;
+            outputEl.appendChild(currentSpan);
+          } else {
+            currentSpan = document.createTextNode('');
+            outputEl.appendChild(currentSpan);
+          }
+        }
+
+        const ch = seg.text[charIdx];
+        if (seg.cls) {
+          currentSpan.textContent += ch;
+        } else {
+          currentSpan.nodeValue += ch;
+        }
+
+        charIdx++;
+        if (charIdx >= seg.text.length) {
+          segIdx++;
+          charIdx = 0;
+        }
+
+        // Fast, crisp terminal cadence
+        const delay = ch === '\n' ? 70 : (ch === '.' || ch === ',' ? 36 : 13);
+        typingTimer = setTimeout(step, delay);
+      }
+
+      step();
+    }
+
+    // Start typing immediately on page load
+    runTyping();
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', runTyping);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAboutTerminal);
+  } else {
+    initAboutTerminal();
+  }
+})();
+
+/* ==========================================================================
+   12. FASCINATING SCROLL CHOREOGRAPHY (PROGRESS BAR, STAGGERED REVEALS, PARALLAX)
+   ========================================================================== */
+(function () {
+  function initFascinatingScroll() {
+    const progressBar = document.getElementById('scroll-progress');
+    const glows = document.querySelectorAll('.ambient-glow');
+    const heroVisual = document.querySelector('.hero-visual');
+
+    // A. Staggered Scroll Reveals via IntersectionObserver
+    const revealSelectors = [
+      '.section-header',
+      '.metric-card',
+      '.about-terminal',
+      '.pillar-card',
+      '.academic-card',
+      '.sem-box',
+      '.skill-category',
+      '.flip-card',
+      '.award-card',
+      '.timeline-card',
+      '.contact-card',
+      '.contact-form-card'
+    ];
+
+    const targets = document.querySelectorAll(revealSelectors.join(', '));
+    targets.forEach((el) => {
+      el.classList.add('reveal-item');
+    });
+
+    // Apply subtle stagger delay based on sibling index in grids
+    const grids = document.querySelectorAll('.metrics-grid, .about-cards-col, .sem-grid, .skills-grid, .projects-grid, .awards-grid');
+    grids.forEach((grid) => {
+      Array.from(grid.children).forEach((child, idx) => {
+        if (child.classList.contains('reveal-item')) {
+          child.style.transitionDelay = Math.min(idx * 75, 360) + 'ms';
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.add('revealed'));
+    }
+
+    // B. Scroll Progress & Smooth Depth Parallax
+    let ticking = false;
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+      if (progressBar) {
+        progressBar.style.width = pct.toFixed(2) + '%';
+      }
+
+      // Subtle atmospheric depth shift on ambient glows
+      glows.forEach((glow, idx) => {
+        const speed = idx % 2 === 0 ? 0.08 : -0.06;
+        glow.style.transform = 'translate3d(0, ' + (scrollTop * speed).toFixed(1) + 'px, 0)';
+      });
+
+      // Gentle hero visual float when scrolling past the fold
+      if (heroVisual && window.innerWidth >= 992) {
+        const clamped = Math.min(scrollTop, 700);
+        heroVisual.style.transform = 'translate3d(0, ' + (clamped * 0.06).toFixed(1) + 'px, 0)';
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScrollEffects);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateScrollEffects();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFascinatingScroll);
+  } else {
+    initFascinatingScroll();
+  }
+})();
+
+/* ==========================================================================
+   13. ASCII CHARACTER-WAKE CURSOR TRAIL (OFF BY DEFAULT, TOGGLED VIA BUTTON)
    - Dark Mode: Fluorescent Yellow (#DFFF00)
    - Light Mode: Electric Violet (#7C3AED)
    ========================================================================== */
-(function() {
+(function () {
   function initAsciiWakeTrail() {
     let canvas = document.getElementById('ascii-wake-canvas');
     if (!canvas) {
@@ -236,19 +429,15 @@ document.addEventListener('DOMContentLoaded', () => {
       canvas.id = 'ascii-wake-canvas';
       document.body.appendChild(canvas);
     }
-    canvas.style.position = 'fixed';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.width = '100vw';
-    canvas.style.height = '100vh';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '99';
 
+    const trailBtn = document.getElementById('trail-btn');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const RAMP = " .:-=+*#%@";
+    const RAMP = ' .:-=+*#%@';
     const cellSize = 13;
+
+    let isTrailEnabled = false; // OFF by default per user request
 
     const getThemeColor = () => {
       const isLight = document.body.getAttribute('data-theme') === 'light';
@@ -270,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function mulberry32(seed) {
       let a = seed >>> 0;
-      return function() {
+      return function () {
         a |= 0;
         a = (a + 0x6d2b79f5) | 0;
         let t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -286,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = (cellSize * 0.9) + 'px ' + monoFont;
+      ctx.font = cellSize * 0.9 + 'px ' + monoFont;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -307,6 +496,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
       ctx.clearRect(0, 0, width, height);
+      if (!isTrailEnabled) return;
+
       ctx.fillStyle = fg;
       ctx.shadowColor = fg;
       ctx.shadowBlur = 6;
@@ -351,7 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const targetSelector = '#hero, .hero-section, .hero-container, .hero-content, .hero-visual, .metric-card, .academic-card, .sem-box, .flip-card, .flip-card-inner, .project-card, .award-card, .timeline-card, .skill-category, .contact-card, .contact-form-card, .avatar-card-wrapper, .avatar-frame, .about-story';
+    const targetSelector =
+      '#hero, .hero-section, .hero-container, .hero-content, .hero-visual, .metric-card, .academic-card, .sem-box, .flip-card, .flip-card-inner, .project-card, .award-card, .timeline-card, .skill-category, .contact-card, .contact-form-card, .avatar-card-wrapper, .avatar-frame, .about-terminal, .pillar-card';
 
     const isTargetZone = (x, y, target) => {
       if (target && target instanceof Element && target.closest(targetSelector)) {
@@ -362,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const handlePointerMove = (clientX, clientY, target) => {
+      if (!isTrailEnabled) return;
       if (!isTargetZone(clientX, clientY, target)) {
         pointer.has = false;
         return;
@@ -397,9 +590,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const onPointer = (e) => handlePointerMove(e.clientX, e.clientY, e.target);
-    const onLeave = () => { pointer.has = false; };
+    const onLeave = () => {
+      pointer.has = false;
+    };
 
     const loop = (now) => {
+      if (!isTrailEnabled) {
+        raf = 0;
+        return;
+      }
       const dt = last ? Math.min(64, now - last) / 1000 : 1 / 60;
       last = now;
 
@@ -414,12 +613,48 @@ document.addEventListener('DOMContentLoaded', () => {
       raf = requestAnimationFrame(loop);
     };
 
+    function setTrailState(enabled) {
+      isTrailEnabled = enabled;
+      if (trailBtn) {
+        trailBtn.classList.toggle('active', enabled);
+        trailBtn.setAttribute('aria-pressed', String(enabled));
+        trailBtn.setAttribute('title', enabled ? 'Disable Cursor Trail' : 'Enable Cursor Trail');
+      }
+
+      if (enabled) {
+        last = 0;
+        if (!raf) raf = requestAnimationFrame(loop);
+      } else {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        heat.fill(0);
+        pointer.has = false;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
     resize();
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('mousemove', onPointer, { passive: true });
     window.addEventListener('pointerleave', onLeave, { passive: true });
     window.addEventListener('mouseleave', onLeave, { passive: true });
-    raf = requestAnimationFrame(loop);
+
+    if (trailBtn) {
+      trailBtn.addEventListener('click', () => {
+        const next = !isTrailEnabled;
+        setTrailState(next);
+        const toast = document.getElementById('toast');
+        if (toast) {
+          toast.textContent = next
+            ? '✨ Cursor Trail Activated (Hero & Cards)'
+            : 'Cursor Trail Disabled';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+      });
+    }
 
     let resizeTimer = null;
     window.addEventListener('resize', () => {
@@ -434,7 +669,6 @@ document.addEventListener('DOMContentLoaded', () => {
       fg = getThemeColor();
     });
     themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-    console.log('⚡ ASCII Wake Trail ready (Fluorescent Yellow on Dark / Violet on Light)');
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
