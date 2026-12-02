@@ -2646,3 +2646,128 @@ body[data-theme="light"] .terminal-output .t-highlight {
     transition: none !important;
   }
 }
+
+
+
+/* ==========================================================================
+   LIGHT MODE CONTRAST FIX: CGPA, YELLOW HIGHLIGHTS & ALL CARD BORDERS
+   ========================================================================== */
+
+/* 1. Crisp Visible Borders on EVERY Card in Light Mode */
+body[data-theme="light"] .edu-main-card,
+body[data-theme="light"] .semester-performance,
+body[data-theme="light"] .sem-card,
+body[data-theme="light"] .metric-card,
+body[data-theme="light"] .pillar-card,
+body[data-theme="light"] .skill-category,
+body[data-theme="light"] .flip-card-front,
+body[data-theme="light"] .flip-card-back,
+body[data-theme="light"] .award-card,
+body[data-theme="light"] .timeline-card,
+body[data-theme="light"] .contact-card,
+body[data-theme="light"] .contact-form-card,
+body[data-theme="light"] .about-terminal,
+body[data-theme="light"] .avatar-frame {
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+}
+
+body[data-theme="light"] .flip-card-back {
+  background: #F8FAFC !important;
+}
+
+body[data-theme="light"] .edu-main-card:hover,
+body[data-theme="light"] .sem-card:hover,
+body[data-theme="light"] .metric-card:hover,
+body[data-theme="light"] .pillar-card:hover,
+body[data-theme="light"] .skill-category:hover,
+body[data-theme="light"] .award-card:hover,
+body[data-theme="light"] .timeline-card:hover,
+body[data-theme="light"] .contact-card:hover {
+  border-color: #7C3AED !important;
+}
+
+/* 2. Cumulative GPA Pill Contrast Fix */
+body[data-theme="light"] .cgpa-pill {
+  background: #EDE9FE !important;
+  border: 1.5px solid #7C3AED !important;
+  color: #4C1D95 !important;
+}
+
+body[data-theme="light"] .cgpa-pill strong {
+  color: #0F172A !important;
+  font-weight: 800;
+}
+
+body[data-theme="light"] .badge-tag {
+  background: #F5F3FF !important;
+  color: #5B21B6 !important;
+  border: 1px solid #C4B5FD !important;
+}
+
+/* 3. High-Contrast Amber/Gold Replacements for Yellow Highlights in Light Mode */
+body[data-theme="light"] .edu-badge {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1.5px solid #F59E0B !important;
+}
+
+body[data-theme="light"] .sem-card.highlight-sem {
+  background: #FFFBEB !important;
+  border: 1.5px solid #D97706 !important;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14) !important;
+}
+
+body[data-theme="light"] .metric-card.highlight-metric {
+  background: #FFFBEB !important;
+  border: 1.5px solid #D97706 !important;
+}
+
+body[data-theme="light"] .highlight-metric .metric-icon,
+body[data-theme="light"] .pillar-icon.yellow-accent,
+body[data-theme="light"] .p-tag i,
+body[data-theme="light"] .contact-icon {
+  color: #B45309 !important;
+}
+
+body[data-theme="light"] .gold-medal-card {
+  border: 1.5px solid #D97706 !important;
+}
+
+body[data-theme="light"] .gold-medal-card .medal-icon {
+  color: #B45309 !important;
+  background: #FEF3C7 !important;
+  border: 1.5px solid #F59E0B !important;
+  box-shadow: none !important;
+}
+
+body[data-theme="light"] .gold-rank {
+  color: #92400E !important;
+  background: #FEF3C7 !important;
+  border: 1px solid #F59E0B !important;
+}
+
+body[data-theme="light"] .silver-medal-card .medal-icon {
+  color: #475569 !important;
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+body[data-theme="light"] .silver-rank {
+  color: #334155 !important;
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+body[data-theme="light"] .bronze-medal-card .medal-icon {
+  color: #C2410C !important;
+  background: #FFEDD5 !important;
+  border-color: #FB923C !important;
+}
+
+body[data-theme="light"] .bronze-rank {
+  color: #9A3412 !important;
+  background: #FFEDD5 !important;
+  border-color: #FB923C !important;
+}
